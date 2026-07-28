@@ -90,29 +90,6 @@
   letter-spacing: 0.02em;
 }
 
-.badge-promo {
-  background: var(--color-green-100);
-  color: var(--color-green-700);
-  text-transform: uppercase;
-}
-
-.badge-setup {
-  background: var(--color-bg);
-  border: 1px dashed var(--color-border);
-  color: var(--color-muted);
-  font-weight: 600;
-  text-transform: none;
-  margin-bottom: var(--space-3);
-}
-
-.badge-founding {
-  background: var(--color-bg);
-  border: 1px solid var(--color-warning);
-  color: var(--color-muted);
-  font-weight: 600;
-  text-transform: none;
-}
-
 /* Forms */
 .field {
   margin-bottom: var(--space-3);

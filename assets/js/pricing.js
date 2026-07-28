@@ -1,36 +1,39 @@
 (function () {
-  const { qs, qsa } = window.TrellisUtils;
+  const { qsa } = window.TrellisUtils;
 
+  // Flat once-off build price across every tier (Starter/Growth/Premium) —
+  // pricing restructure to remove upfront cost as a barrier to starting.
+  // Care plan pricing is unaffected and still varies by tier.
   const PRICES = {
     ZAR: {
       symbol: 'R', code: 'ZAR',
-      starter: { build: 3999,  care: 499  },
-      growth:  { build: 6499,  care: 999  },
-      premium: { build: 12999, care: 1999 },
+      starter: { build: 1000, care: 499  },
+      growth:  { build: 1000, care: 999  },
+      premium: { build: 1000, care: 1999 },
     },
     USD: {
       symbol: '$', code: 'USD',
-      starter: { build: 599,  care: 50  },
-      growth:  { build: 1199, care: 100 },
-      premium: { build: 2499, care: 200 },
+      starter: { build: 150, care: 50  },
+      growth:  { build: 150, care: 100 },
+      premium: { build: 150, care: 200 },
     },
     GBP: {
       symbol: '£', code: 'GBP',
-      starter: { build: 499,  care: 40  },
-      growth:  { build: 999,  care: 80  },
-      premium: { build: 1999, care: 160 },
+      starter: { build: 120, care: 40  },
+      growth:  { build: 120, care: 80  },
+      premium: { build: 120, care: 160 },
     },
     EUR: {
       symbol: '€', code: 'EUR',
-      starter: { build: 599,  care: 50  },
-      growth:  { build: 1199, care: 100 },
-      premium: { build: 2499, care: 200 },
+      starter: { build: 150, care: 50  },
+      growth:  { build: 150, care: 100 },
+      premium: { build: 150, care: 200 },
     },
     AUD: {
       symbol: 'A$', code: 'AUD',
-      starter: { build: 899,  care: 75  },
-      growth:  { build: 1699, care: 150 },
-      premium: { build: 3499, care: 300 },
+      starter: { build: 230, care: 75  },
+      growth:  { build: 230, care: 150 },
+      premium: { build: 230, care: 300 },
     },
   };
 
@@ -56,22 +59,8 @@
     LV: 'EUR', LT: 'EUR', CY: 'EUR', MT: 'EUR',
   };
 
-  // Last Chance Early Bird Discount: 30% off once-off build prices only, through Jul 31 2026.
-  // Care plan pricing is untouched. Auto-expires after SALE_END so it can't linger unnoticed;
-  // flip `active` to false manually to end it sooner.
-  const SALE_END = new Date('2026-07-31T23:59:59+02:00');
-  const SALE = {
-    active: new Date() <= SALE_END,
-    buildDiscountPercent: 30,
-  };
-
   function fmt(symbol, amount) {
     return `${symbol}${amount.toLocaleString()}`;
-  }
-
-  // Discounts to a psychological price point ending in 9 (e.g. 1199.7 -> 1199).
-  function psychoRound(amount) {
-    return Math.round(amount / 10) * 10 - 1;
   }
 
   function render(currencyCode) {
@@ -79,42 +68,13 @@
     const set = (key, val) => {
       qsa(`[data-price="${key}"]`).forEach((el) => { el.textContent = val; });
     };
-    const setOriginal = (key, val) => {
-      qsa(`[data-price-original="${key}"]`).forEach((el) => {
-        el.textContent = val;
-        el.hidden = !SALE.active;
-      });
-    };
-    const setSave = (key, val) => {
-      qsa(`[data-price-save="${key}"]`).forEach((el) => {
-        el.textContent = val;
-        el.hidden = !SALE.active;
-      });
-    };
-    const setBuild = (key, tier) => {
-      if (SALE.active) {
-        const discounted = psychoRound(tier.build * (1 - SALE.buildDiscountPercent / 100));
-        set(key, fmt(p.symbol, discounted));
-        setOriginal(key, fmt(p.symbol, tier.build));
-        setSave(key, `Save ${SALE.buildDiscountPercent}% — ${fmt(p.symbol, tier.build - discounted)} off`);
-      } else {
-        set(key, fmt(p.symbol, tier.build));
-        setOriginal(key, '');
-        setSave(key, '');
-      }
-    };
 
-    setBuild('starter-build', p.starter);
+    set('starter-build', fmt(p.symbol, p.starter.build));
     set('starter-care', fmt(p.symbol, p.starter.care));
-    setBuild('growth-build', p.growth);
+    set('growth-build', fmt(p.symbol, p.growth.build));
     set('growth-care', fmt(p.symbol, p.growth.care));
-    setBuild('premium-build', p.premium);
+    set('premium-build', fmt(p.symbol, p.premium.build));
     set('premium-care', fmt(p.symbol, p.premium.care));
-
-    // Only force-hide when the sale is off; never force-show (a dismissed promo bar must stay dismissed).
-    if (!SALE.active) {
-      qsa('[data-sale-only]').forEach((el) => { el.hidden = true; });
-    }
   }
 
   function currencyFromLocale() {
@@ -151,41 +111,7 @@
     });
   });
 
-  // Live countdown to SALE_END for the Early Bird banner.
-  function startCountdown() {
-    const el = qs('#earlyBirdCountdown');
-    if (!el || !SALE.active) return;
-
-    const DAY = 24 * 60 * 60 * 1000;
-    const values = {
-      days: qs('[data-countdown="days"]', el),
-      hours: qs('[data-countdown="hours"]', el),
-      minutes: qs('[data-countdown="minutes"]', el),
-      seconds: qs('[data-countdown="seconds"]', el),
-    };
-
-    const pad = (n) => String(n).padStart(2, '0');
-
-    function tick() {
-      const remaining = SALE_END.getTime() - Date.now();
-      if (remaining <= 0) {
-        clearInterval(timerId);
-        el.hidden = true;
-        return;
-      }
-      values.days.textContent = pad(Math.floor(remaining / DAY));
-      values.hours.textContent = pad(Math.floor((remaining % DAY) / (60 * 60 * 1000)));
-      values.minutes.textContent = pad(Math.floor((remaining % (60 * 60 * 1000)) / (60 * 1000)));
-      values.seconds.textContent = pad(Math.floor((remaining % (60 * 1000)) / 1000));
-      el.classList.toggle('is-ending-soon', remaining <= DAY);
-    }
-
-    tick();
-    const timerId = setInterval(tick, 1000);
-  }
-
   detectAndRender();
-  startCountdown();
 
-  window.TrellisPricing = { PRICES, SALE, SALE_END, render, detectAndRender };
+  window.TrellisPricing = { PRICES, render, detectAndRender };
 })();

@@ -37,16 +37,6 @@
 <body>
   <a class="visually-hidden" href="#main">Skip to main content</a>
 
-  <!-- ===== Launch Special promo bar ===== -->
-  <div class="promo-bar" data-sale-only id="promoBar">
-    <div class="container promo-bar-inner">
-      <p><span aria-hidden="true">⏰</span> <strong>Last Chance Early Bird:</strong> 30% off all website build prices — ends July 31, 2026. <a href="#pricing">See pricing</a></p>
-      <button type="button" class="promo-bar-close" id="promoBarClose" aria-label="Dismiss announcement">
-        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-      </button>
-    </div>
-  </div>
-
   <!-- ===== Nav ===== -->
   <header class="site-nav">
     <div class="container">
@@ -236,9 +226,13 @@
         </div>
 
         <div class="launch-special-banner" data-reveal>
+          <div class="price-stamp">
+            <span class="price-stamp-value" data-price="starter-build">R1,000</span>
+            <span class="price-stamp-label">once-off</span>
+          </div>
           <div class="launch-special-text">
-            <span class="badge badge-promo">New</span>
-            <p><strong>New pricing structure</strong> — every website build is now a flat R1,000, on every tier. We're making it easier for more businesses to access our quality services.</p>
+            <span class="eyebrow">New Pricing Structure</span>
+            <p><strong>One flat build fee. Every tier.</strong> We restructured this so more businesses can access our quality services and start immediately.</p>
           </div>
         </div>
 
@@ -250,13 +244,10 @@
               <h3>Starter</h3>
               <span class="badge badge-founding">Tier 1</span>
             </div>
+            <span class="badge badge-setup">Setup: <span data-price="starter-build">R1,000</span> · same on every tier</span>
             <p>For small businesses needing a clean, professional online presence.</p>
             <div class="price-row">
-              <span class="price-current" data-price="starter-build">R1,000</span>
-              <span class="price-period">once-off build</span>
-            </div>
-            <div class="price-row" style="margin-top: var(--space-1);">
-              <span class="price-current" data-price="starter-care" style="font-size: var(--text-xl);">R499</span>
+              <span class="price-current" data-price="starter-care">R499</span>
               <span class="price-period">/month care plan</span>
             </div>
             <p class="pricing-locale-note">Prices shown in your local currency.</p>
@@ -279,13 +270,10 @@
               <h3>Growth</h3>
               <span class="badge badge-founding">Tier 2</span>
             </div>
+            <span class="badge badge-setup">Setup: <span data-price="growth-build">R1,000</span> · same on every tier</span>
             <p>For growing businesses that need more pages, analytics, and regular updates.</p>
             <div class="price-row">
-              <span class="price-current" data-price="growth-build">R1,000</span>
-              <span class="price-period">once-off build</span>
-            </div>
-            <div class="price-row" style="margin-top: var(--space-1);">
-              <span class="price-current" data-price="growth-care" style="font-size: var(--text-xl);">R999</span>
+              <span class="price-current" data-price="growth-care">R999</span>
               <span class="price-period">/month care plan</span>
             </div>
             <p class="pricing-locale-note">Prices shown in your local currency.</p>
@@ -308,13 +296,10 @@
               <h3>Premium</h3>
               <span class="badge badge-founding">Tier 3</span>
             </div>
+            <span class="badge badge-setup">Setup: <span data-price="premium-build">R1,000</span> · same on every tier</span>
             <p>For established businesses wanting full support, unlimited scale, and priority access.</p>
             <div class="price-row">
-              <span class="price-current" data-price="premium-build">R1,000</span>
-              <span class="price-period">once-off build</span>
-            </div>
-            <div class="price-row" style="margin-top: var(--space-1);">
-              <span class="price-current" data-price="premium-care" style="font-size: var(--text-xl);">R1,999</span>
+              <span class="price-current" data-price="premium-care">R1,999</span>
               <span class="price-period">/month care plan</span>
             </div>
             <p class="pricing-locale-note">Prices shown in your local currency.</p>

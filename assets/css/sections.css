@@ -441,12 +441,13 @@
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  background: var(--color-green-100);
+  background: var(--color-white);
   border: 1px solid var(--color-green-600);
   border-radius: var(--radius-md);
   padding: var(--space-4);
   margin-bottom: var(--space-5);
   text-align: left;
+  box-shadow: var(--shadow-sm);
 }
 
 .price-stamp {
@@ -455,11 +456,9 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  min-width: 7.25rem;
-  padding: var(--space-3) var(--space-2);
-  background: var(--color-white);
-  border: 2px solid var(--color-green-600);
-  border-radius: var(--radius-md);
+  min-width: 6rem;
+  padding-right: var(--space-4);
+  border-right: 1px solid var(--color-border);
   line-height: 1.15;
 }
 
@@ -496,6 +495,13 @@
   .launch-special-banner {
     flex-direction: column;
     text-align: center;
+  }
+
+  .price-stamp {
+    padding-right: 0;
+    padding-bottom: var(--space-3);
+    border-right: none;
+    border-bottom: 1px solid var(--color-border);
   }
 
   .launch-special-text {

@@ -610,6 +610,7 @@
 }
 
 .pricing-table-check {
+  display: inline-block;
   width: 18px;
   height: 18px;
   color: var(--color-green-600);

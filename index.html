@@ -227,15 +227,21 @@
 
         <div class="launch-special-banner" data-reveal>
           <div class="price-stamp">
-            <span class="price-stamp-value" data-price="starter-build">R1,000</span>
-            <span class="price-stamp-label">once-off</span>
+            <span class="price-stamp-value">FREE</span>
+            <span class="price-stamp-label">website build</span>
           </div>
           <div class="launch-special-text">
-            <span class="eyebrow">New Pricing Structure</span>
-            <p><strong>One flat build fee. Every tier.</strong> We restructured this so more businesses can access our quality services and start immediately.</p>
+            <span class="eyebrow">Included With Any Care Plan</span>
+            <p><strong>Your website build is on us</strong> when you take an ongoing Care Plan — you only pay the monthly plan. Want the website only, with no ongoing plan? See once-off pricing below.</p>
           </div>
         </div>
 
+        <div class="contact-tab-toggle" id="pricingTabToggle" role="tablist" aria-label="Pricing options">
+          <button class="contact-tab is-active" data-tab="care" role="tab" aria-selected="true" aria-controls="pricingPanelCare">Website + Care Plan</button>
+          <button class="contact-tab" data-tab="only" role="tab" aria-selected="false" aria-controls="pricingPanelOnly">Website Only</button>
+        </div>
+
+        <div id="pricingPanelCare" role="tabpanel">
         <div class="pricing-table-wrap" data-reveal>
           <table class="pricing-table">
             <thead>
@@ -257,10 +263,10 @@
                 <td><span class="price-current" data-price="premium-care">R1,999</span><span class="price-period">/mo</span></td>
               </tr>
               <tr class="pricing-table-setup-row">
-                <th scope="row">Setup fee (once-off)</th>
-                <td><span data-price="starter-build">R1,000</span></td>
-                <td class="is-featured-col"><span data-price="growth-build">R1,000</span></td>
-                <td><span data-price="premium-build">R1,000</span></td>
+                <th scope="row">Website build</th>
+                <td>Included free</td>
+                <td class="is-featured-col">Included free</td>
+                <td>Included free</td>
               </tr>
               <tr>
                 <th scope="row">Pages</th>
@@ -339,9 +345,113 @@
             </tfoot>
           </table>
         </div>
-        <p class="pricing-locale-note" data-reveal>Prices shown in your local currency.</p>
 
         <p class="pricing-footnote" data-reveal>Not sure which combination fits? <strong>Any care plan pairs with any build</strong> — a Starter build with a Premium care plan (or vice versa) is completely fine. Tell us your needs and we'll help you pick.</p>
+        </div>
+
+        <div id="pricingPanelOnly" role="tabpanel" hidden>
+        <div class="pricing-table-wrap" data-reveal>
+          <table class="pricing-table">
+            <thead>
+              <tr>
+                <th scope="col" class="pricing-table-feature-col">Feature</th>
+                <th scope="col">Starter</th>
+                <th scope="col" class="is-featured-col">
+                  Growth
+                  <span class="badge pricing-table-popular">Most Popular</span>
+                </th>
+                <th scope="col">Premium</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="pricing-table-price-row">
+                <th scope="row">Website (once-off)</th>
+                <td><span class="price-current" data-price="starter-only">R4,000</span></td>
+                <td class="is-featured-col"><span class="price-current" data-price="growth-only">R6,500</span></td>
+                <td><span class="price-current" data-price="premium-only">R12,000</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Pages</th>
+                <td>Up to 5</td>
+                <td class="is-featured-col">Up to 10</td>
+                <td>Unlimited</td>
+              </tr>
+              <tr>
+                <th scope="row">External links</th>
+                <td>Existing content only</td>
+                <td class="is-featured-col">Up to 5 self-generated</td>
+                <td>Self-generated included</td>
+              </tr>
+              <tr>
+                <th scope="row">Security</th>
+                <td>SSL certificate</td>
+                <td class="is-featured-col">SSL certificate</td>
+                <td>SSL certificate</td>
+              </tr>
+              <tr>
+                <th scope="row">Backups</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Plugin updates</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Website updates</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Analytical reports</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Chatbot assistant</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">AI assistant features</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+              <tr>
+                <th scope="row">Developer support</th>
+                <td>Included during build</td>
+                <td class="is-featured-col">Included during build</td>
+                <td>Included during build</td>
+              </tr>
+              <tr>
+                <th scope="row">App integration</th>
+                <td class="pricing-table-dash">—</td>
+                <td class="is-featured-col pricing-table-dash">—</td>
+                <td class="pricing-table-dash">—</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <td></td>
+                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Starter</button></td>
+                <td class="is-featured-col"><button class="btn btn-primary btn-block" data-booking-cta data-booking-type="quote">Choose Growth</button></td>
+                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Premium</button></td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+
+        <p class="pricing-footnote" data-reveal>No monthly fee — this is a once-off payment for the website only. Want ongoing support, backups, and updates? Switch to <strong>Website + Care Plan</strong> above and the build is free.</p>
+        </div>
+
+        <p class="pricing-locale-note" data-reveal>Prices shown in your local currency.</p>
 
         <p class="pricing-footnote" data-reveal>We also offer <strong>flexible payment plans</strong> to help businesses get started — ask us about options when you book a consultation.</p>
 

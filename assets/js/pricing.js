@@ -1,39 +1,38 @@
 (function () {
   const { qsa } = window.TrellisUtils;
 
-  // Flat once-off build price across every tier (Starter/Growth/Premium) —
-  // pricing restructure to remove upfront cost as a barrier to starting.
-  // Care plan pricing is unaffected and still varies by tier.
+  // Website build is included free with any care plan (Starter/Growth/Premium).
+  // "only" is the once-off price for the website alone, with no ongoing care plan.
   const PRICES = {
     ZAR: {
       symbol: 'R', code: 'ZAR',
-      starter: { build: 1000, care: 499  },
-      growth:  { build: 1000, care: 999  },
-      premium: { build: 1000, care: 1999 },
+      starter: { only: 4000,  care: 499  },
+      growth:  { only: 6500,  care: 999  },
+      premium: { only: 12000, care: 1999 },
     },
     USD: {
       symbol: '$', code: 'USD',
-      starter: { build: 150, care: 50  },
-      growth:  { build: 150, care: 100 },
-      premium: { build: 150, care: 200 },
+      starter: { only: 400,  care: 50  },
+      growth:  { only: 650,  care: 100 },
+      premium: { only: 1200, care: 200 },
     },
     GBP: {
       symbol: '£', code: 'GBP',
-      starter: { build: 120, care: 40  },
-      growth:  { build: 120, care: 80  },
-      premium: { build: 120, care: 160 },
+      starter: { only: 320, care: 40  },
+      growth:  { only: 520, care: 80  },
+      premium: { only: 960, care: 160 },
     },
     EUR: {
       symbol: '€', code: 'EUR',
-      starter: { build: 150, care: 50  },
-      growth:  { build: 150, care: 100 },
-      premium: { build: 150, care: 200 },
+      starter: { only: 400,  care: 50  },
+      growth:  { only: 650,  care: 100 },
+      premium: { only: 1200, care: 200 },
     },
     AUD: {
       symbol: 'A$', code: 'AUD',
-      starter: { build: 230, care: 75  },
-      growth:  { build: 230, care: 150 },
-      premium: { build: 230, care: 300 },
+      starter: { only: 600,  care: 75  },
+      growth:  { only: 975,  care: 150 },
+      premium: { only: 1800, care: 300 },
     },
   };
 
@@ -69,11 +68,11 @@
       qsa(`[data-price="${key}"]`).forEach((el) => { el.textContent = val; });
     };
 
-    set('starter-build', fmt(p.symbol, p.starter.build));
+    set('starter-only', fmt(p.symbol, p.starter.only));
     set('starter-care', fmt(p.symbol, p.starter.care));
-    set('growth-build', fmt(p.symbol, p.growth.build));
+    set('growth-only', fmt(p.symbol, p.growth.only));
     set('growth-care', fmt(p.symbol, p.growth.care));
-    set('premium-build', fmt(p.symbol, p.premium.build));
+    set('premium-only', fmt(p.symbol, p.premium.only));
     set('premium-care', fmt(p.symbol, p.premium.care));
   }
 
@@ -97,6 +96,29 @@
     } catch (_) {
       // locale fallback already applied above
     }
+  }
+
+  // ---- Pricing tab switching ----
+  const pricingTabToggle = document.getElementById('pricingTabToggle');
+  const pricingPanelCare = document.getElementById('pricingPanelCare');
+  const pricingPanelOnly = document.getElementById('pricingPanelOnly');
+
+  function switchPricingTab(tab) {
+    if (!pricingTabToggle) return;
+    qsa('[data-tab]', pricingTabToggle).forEach((btn) => {
+      const active = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active);
+    });
+    if (pricingPanelCare) pricingPanelCare.hidden = tab !== 'care';
+    if (pricingPanelOnly) pricingPanelOnly.hidden = tab !== 'only';
+    if (window.TrellisReveal) window.TrellisReveal();
+  }
+
+  if (pricingTabToggle) {
+    qsa('[data-tab]', pricingTabToggle).forEach((btn) => {
+      btn.addEventListener('click', () => switchPricingTab(btn.dataset.tab));
+    });
   }
 
   // Wire booking CTAs

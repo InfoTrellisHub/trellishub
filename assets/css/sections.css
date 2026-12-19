@@ -969,17 +969,28 @@
 /* Footer */
 .site-footer {
   background: var(--color-green-900);
-  color: #C9D6D0;
+  color: rgba(255, 255, 255, 0.65);
   padding: var(--space-6) 0 var(--space-4);
   border-top: 2px solid var(--color-blue-600);
 }
 
 .site-footer a {
-  color: #C9D6D0;
+  color: rgba(255, 255, 255, 0.82);
+  transition: color 0.2s ease;
 }
 
 .site-footer a:hover {
   color: var(--color-white);
+  text-decoration: underline;
+}
+
+.site-footer h4 {
+  color: var(--color-white);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: var(--space-3);
 }
 
 .footer-grid {

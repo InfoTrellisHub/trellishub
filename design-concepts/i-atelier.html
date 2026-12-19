@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concept I: Atelier | Trellishub</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --porcelain:#F8F7F4; --obsidian:#0E1110; --obsidian-2:#171A19;
+    --ink:#15181B; --ink-soft:#585F63; --ink-faint:#9BA2A5;
+    --hairline:rgba(15,23,20,.1); --hairline-dark:rgba(255,255,255,.1);
+    --green:#1B7A4D; --green-dark:#145C3A; --blue:#1E5BB8;
+    --ease:cubic-bezier(.22,1,.36,1);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--porcelain); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.6; font-size:16.5px; -webkit-font-smoothing:antialiased;}
+  h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; letter-spacing:-.02em; margin:0;}
+  em{font-family:'Instrument Serif',serif; font-style:italic; font-weight:400; color:var(--green-dark);}
+  a{color:inherit; text-decoration:none;}
+  .mono{font-family:'JetBrains Mono',monospace;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 2rem;}
+  .eyebrow{display:flex; align-items:center; gap:.6rem; color:var(--ink-soft); font-weight:500; font-size:.72rem; text-transform:uppercase; letter-spacing:.14em; font-family:'JetBrains Mono',monospace;}
+  .eyebrow::before{content:""; width:16px; height:1px; background:var(--green);}
+  .sec-dark .eyebrow{color:#9BA8A2;}
+
+  .concept-banner{background:var(--obsidian); color:var(--porcelain); text-align:center; padding:.6rem 1rem; font-size:.85rem; font-family:'Inter',sans-serif;}
+  .concept-banner a{color:#9BE4BB; text-decoration:underline;}
+  .scroll-progress{position:fixed; top:0; left:0; height:2px; width:0%; background:linear-gradient(90deg,var(--green),var(--blue)); z-index:60;}
+
+  [data-reveal]{opacity:0; transform:translateY(14px); transition:opacity .8s var(--ease), transform .8s var(--ease);}
+  [data-reveal].is-in{opacity:1; transform:translateY(0);}
+
+  .mask{overflow:hidden; display:block;}
+  .mask span{display:block; transform:translateY(112%); animation:lineUp .9s var(--ease) forwards;}
+  @keyframes lineUp{ to{ transform:translateY(0); } }
+
+  header.nav{position:sticky; top:0; background:rgba(248,247,244,.82); backdrop-filter:blur(16px); border-bottom:1px solid var(--hairline); z-index:30;}
+  .nav-row{display:flex; align-items:center; justify-content:space-between; padding:1.2rem 0;}
+  .logo{display:flex; align-items:center; gap:.55rem; font-family:'Plus Jakarta Sans',sans-serif; font-size:1.2rem; font-weight:700;}
+  .nav-links{display:flex; align-items:center; gap:2.1rem; list-style:none; margin:0; padding:0; font-size:.9rem; font-weight:600; font-family:'Inter',sans-serif;}
+  .nav-links > li > a{position:relative; padding-bottom:.3rem; display:inline-flex; align-items:center; gap:.3rem;}
+  .nav-links > li > a::after{content:"";position:absolute; left:0; right:100%; bottom:0; height:1px; background:var(--blue); transition:right .3s var(--ease);}
+  .nav-links > li > a:hover::after{right:0;}
+  .nav-item-drop{position:relative;}
+  .nav-dropdown{position:absolute; top:150%; left:50%; transform:translateX(-50%) translateY(4px); background:var(--porcelain); border:1px solid var(--hairline); border-radius:10px; box-shadow:0 20px 40px -16px rgba(15,23,20,.18); padding:.4rem; min-width:190px; opacity:0; visibility:hidden; transition:all .25s var(--ease);}
+  .nav-item-drop:hover .nav-dropdown{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+  .nav-dropdown a{display:block; padding:.6rem .8rem; border-radius:7px; font-size:.86rem;}
+  .nav-dropdown a:hover{background:rgba(27,122,77,.08); color:var(--green-dark);}
+  .nav-ghost{font-weight:600; color:var(--ink-soft); font-size:.88rem;}
+  .nav-ghost:hover{color:var(--ink);}
+
+  .btn{border-radius:8px; padding:.8rem 1.5rem; font-weight:700; font-size:.88rem; display:inline-flex; align-items:center; gap:.5rem; transition:all .3s var(--ease); border:1px solid transparent; font-family:'Inter',sans-serif;}
+  .btn .arrow{transition:transform .3s var(--ease); display:inline-block;}
+  .btn:hover .arrow{transform:translateX(4px);}
+  .btn-primary{background:var(--green); color:#fff;}
+  .btn-primary:hover{background:var(--green-dark);}
+  .btn-ghost{border-color:var(--hairline); color:var(--ink);}
+  .btn-ghost:hover{border-color:var(--ink); }
+  .btn-ghost-dark{border-color:var(--hairline-dark); color:#fff;}
+  .btn-ghost-dark:hover{border-color:rgba(255,255,255,.4);}
+
+  /* Hero */
+  .hero{position:relative; min-height:90vh; display:flex; flex-direction:column; justify-content:center; overflow:hidden; padding:6rem 0 0;}
+  .hero-grain{position:absolute; inset:0; z-index:-1; opacity:.5;
+    background:
+      radial-gradient(ellipse 900px 600px at 15% 8%, rgba(27,122,77,.05), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 92% 18%, rgba(30,91,184,.04), transparent 55%),
+      repeating-linear-gradient(0deg, rgba(15,23,20,.028) 0px, rgba(15,23,20,.028) 1px, transparent 1px, transparent 72px),
+      repeating-linear-gradient(90deg, rgba(15,23,20,.028) 0px, rgba(15,23,20,.028) 1px, transparent 1px, transparent 72px);
+  }
+  .hero-inner{padding:2rem 0 3.5rem;}
+  h1.display{font-size:clamp(3rem,6vw,5.1rem); line-height:1.02; letter-spacing:-.03em; max-width:980px;}
+  .hero-sub-row{display:flex; justify-content:space-between; align-items:flex-end; gap:3rem; margin-top:2.2rem; flex-wrap:wrap;}
+  .hero-sub-row p{color:var(--ink-soft); font-size:1.08rem; max-width:34ch; margin:0;}
+  .hero-cta{display:flex; gap:.9rem; flex-shrink:0;}
+  .hero-anchor{display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--hairline); margin-top:3.5rem; padding-top:0;}
+  .anchor-cells{display:flex;}
+  .anchor-cells span{padding:1.1rem 2.2rem 1.1rem 0; margin-right:2.2rem; border-right:1px solid var(--hairline); font-size:.82rem; font-weight:600; color:var(--ink-soft); display:flex; align-items:center; gap:.5rem;}
+  .anchor-cells span:last-child{border-right:none; margin-right:0;}
+  .scroll-cue{font-size:.78rem; color:var(--ink-faint); display:flex; align-items:center; gap:.5rem; font-family:'JetBrains Mono',monospace;}
+  .scroll-cue .bob{display:inline-block; animation:bob 1.8s ease-in-out infinite;}
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(4px);} }
+
+  @media (max-width:860px){
+    .hero-sub-row{flex-direction:column; align-items:flex-start;}
+    .hero-anchor{flex-direction:column; align-items:flex-start; gap:1rem;}
+    .anchor-cells{flex-direction:column;}
+    .anchor-cells span{border-right:none; border-bottom:1px solid var(--hairline); padding:.8rem 0; margin-right:0; width:100%;}
+  }
+
+  /* Section rhythm */
+  .sec{padding:6.5rem 0;}
+  .sec-head{max-width:640px; margin-bottom:3.2rem;}
+  .sec-head h2{font-size:clamp(2rem,3.4vw,2.9rem); margin:.9rem 0 1rem;}
+  .lede{color:var(--ink-soft); font-size:1.03rem; margin:0; max-width:48ch;}
+  .sec-dark{background:var(--obsidian); color:var(--porcelain);}
+  .sec-dark .lede{color:#9BA8A2;}
+
+  /* Services: sticky editorial index */
+  .svc-layout{display:grid; grid-template-columns:4fr 8fr; gap:3rem;}
+  .svc-sticky{position:sticky; top:7rem; align-self:start;}
+  .svc-list{border-top:1px solid var(--hairline);}
+  .svc-row{display:grid; grid-template-columns:50px 1fr; gap:1.6rem; padding:1.8rem 1.4rem; border-bottom:1px solid var(--hairline); border-left:2px solid transparent; transition:all .3s var(--ease); cursor:default;}
+  .svc-row:hover{border-left-color:var(--green); background:rgba(27,122,77,.035); padding-left:1.8rem;}
+  .svc-num{font-family:'JetBrains Mono',monospace; color:var(--ink-faint); font-size:.85rem; padding-top:.2rem;}
+  .svc-row h3{font-size:1.25rem; font-weight:700; margin:0 0 .4rem;}
+  .svc-row p{margin:0; color:var(--ink-soft); font-size:.94rem; max-width:52ch;}
+  @media (max-width:860px){ .svc-layout{grid-template-columns:1fr;} .svc-sticky{position:static; margin-bottom:1rem;} }
+
+  /* Why us: flush architectural grid */
+  .grid-3-flush{display:grid; grid-template-columns:repeat(3,1fr); border-top:1px solid var(--hairline); border-left:1px solid var(--hairline);}
+  .wu-cell{padding:2.4rem; border-right:1px solid var(--hairline); border-bottom:1px solid var(--hairline);}
+  .wu-cell .num{font-family:'JetBrains Mono',monospace; color:var(--green-dark); font-size:1.1rem; display:block; margin-bottom:1.2rem;}
+  .wu-cell h3{font-size:1.12rem; margin:0 0 .6rem;}
+  .wu-cell p{margin:0; color:var(--ink-soft); font-size:.92rem;}
+  @media (max-width:860px){ .grid-3-flush{grid-template-columns:1fr;} }
+
+  /* Portfolio: curated index */
+  .port-layout{display:grid; grid-template-columns:11fr 9fr; gap:3.5rem; align-items:start;}
+  .port-index{border-top:1px solid var(--hairline-dark);}
+  .port-row{display:grid; grid-template-columns:40px 1fr auto; align-items:center; gap:1.2rem; padding:1.5rem .6rem; border-bottom:1px solid var(--hairline-dark); cursor:pointer; transition:background .3s ease; position:relative;}
+  .port-row:hover, .port-row.is-active{background:rgba(255,255,255,.03);}
+  .port-row-idx{font-family:'JetBrains Mono',monospace; font-size:.82rem; color:#6B7572; display:flex; align-items:center; gap:.5rem;}
+  .port-dot{width:6px; height:6px; border-radius:50%; background:transparent; transition:background .3s ease;}
+  .port-row.is-active .port-dot{background:var(--green);}
+  .port-row h3{font-size:1.3rem; margin:0 0 .25rem; font-weight:700; color:#fff; transition:color .3s ease;}
+  .port-row.is-active h3, .port-row:hover h3{color:#C9F0DA;}
+  .port-row p{margin:0; color:#8B948F; font-size:.85rem;}
+  .port-row-tag{font-family:'JetBrains Mono',monospace; font-size:.68rem; color:#8B948F; border:1px solid var(--hairline-dark); border-radius:999px; padding:.3rem .7rem; white-space:nowrap;}
+  .port-stage{position:sticky; top:7rem;}
+  .port-stage-frame{aspect-ratio:16/10.2; border-radius:12px; overflow:hidden; border:1px solid var(--hairline-dark); background:#000; position:relative; box-shadow:0 30px 70px -24px rgba(0,0,0,.6);}
+  .port-stage-frame img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; opacity:0; transform:scale(1.03); transition:opacity .45s var(--ease), transform .5s var(--ease);}
+  .port-stage-frame img.is-shown{opacity:1; transform:scale(1);}
+  .port-stage-meta{display:flex; justify-content:space-between; align-items:center; margin-top:1.1rem;}
+  .port-stage-url{font-family:'JetBrains Mono',monospace; font-size:.78rem; color:#8B948F;}
+  .port-stage-open{font-size:.82rem; font-weight:700; color:#C9F0DA; display:flex; align-items:center; gap:.4rem;}
+  @media (max-width:900px){ .port-layout{grid-template-columns:1fr;} .port-stage{position:static;} }
+
+  /* Pricing */
+  .price-block{display:grid; grid-template-columns:repeat(3,1fr); border:1px solid var(--hairline); border-radius:14px; overflow:hidden;}
+  .price-cell{padding:2.4rem 2rem; border-right:1px solid var(--hairline); background:var(--porcelain);}
+  .price-cell:last-child{border-right:none;}
+  .price-cell.featured{background:var(--obsidian); color:#fff; position:relative;}
+  .price-cell.featured::before{content:"";position:absolute; top:0; left:0; right:0; height:2px; background:linear-gradient(90deg,var(--green),var(--blue));}
+  .price-cell .tier{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1rem;}
+  .price-cell .amt{font-size:2.1rem; font-weight:800; margin:.8rem 0; letter-spacing:-.02em;}
+  .price-cell .amt span{font-size:.78rem; font-weight:500; color:var(--ink-faint);}
+  .price-cell.featured .amt span{color:#8B948F;}
+  .price-cell .note{font-size:.84rem; color:var(--ink-soft); margin-bottom:1.6rem;}
+  .price-cell.featured .note{color:#9BA8A2;}
+  .price-cell .btn{width:100%; justify-content:center; box-sizing:border-box;}
+  .badge{display:inline-block; background:linear-gradient(90deg,var(--green),var(--blue)); color:#fff; font-size:.62rem; font-weight:700; padding:.22rem .55rem; border-radius:999px; margin-left:.5rem; vertical-align:middle;}
+
+  details.compare{border:1px solid var(--hairline); border-radius:12px; overflow:hidden; margin-top:1.6rem;}
+  details.compare summary{list-style:none; cursor:pointer; padding:1.1rem 1.5rem; font-weight:700; font-size:.9rem; display:flex; align-items:center; justify-content:space-between;}
+  details.compare summary::-webkit-details-marker{display:none;}
+  table.compare-table{width:100%; border-collapse:collapse; font-size:.85rem;}
+  table.compare-table th,table.compare-table td{padding:.8rem 1.5rem; border-top:1px solid var(--hairline); text-align:center;}
+  table.compare-table th:first-child,table.compare-table td:first-child{text-align:left; color:var(--ink-soft); font-weight:600;}
+
+  .payment-trust{display:flex; align-items:center; gap:1.4rem; margin-top:2.6rem; padding-top:1.6rem; border-top:1px solid var(--hairline); flex-wrap:wrap;}
+  .payment-trust img{height:20px; width:auto; opacity:.7;}
+  .payment-trust span{font-size:.8rem; color:var(--ink-soft); font-weight:600;}
+
+  /* About */
+  .about-split{display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; position:relative;}
+  .about-split::before{content:""; position:absolute; left:50%; top:0; bottom:0; width:1px; background:var(--hairline);}
+  .about-copy p{color:var(--ink-soft); font-size:1.02rem; max-width:40ch;}
+  .about-photos{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .about-photo-card img{width:100%; aspect-ratio:4/5; object-fit:cover; border-radius:6px; border:1px solid var(--hairline); display:block;}
+  .about-photo-card .cap{margin-top:.9rem;}
+  .about-photo-card .role{font-size:.7rem; text-transform:uppercase; letter-spacing:.08em; color:var(--green-dark); font-weight:700; font-family:'JetBrains Mono',monospace;}
+  .about-photo-card h3{font-size:1.02rem; font-weight:700; margin:.3rem 0 0;}
+  @media (max-width:860px){ .about-split{grid-template-columns:1fr;} .about-split::before{display:none;} }
+
+  /* Contact */
+  .contact-wrap{display:grid; grid-template-columns:.85fr 1.15fr; gap:4rem;}
+  .contact-left p{color:var(--ink-soft); max-width:36ch; margin-bottom:1.8rem;}
+  .mode-toggle{display:flex; gap:.5rem; margin-bottom:2rem;}
+  .mode-pill{border:1px solid var(--hairline); background:transparent; border-radius:999px; padding:.5rem 1.1rem; font-size:.8rem; font-weight:700; cursor:pointer; transition:all .25s ease; color:var(--ink-soft); font-family:'Inter',sans-serif;}
+  .mode-pill.is-active{background:var(--ink); color:#fff; border-color:var(--ink);}
+  .contact-info{display:flex; flex-direction:column; gap:.7rem; font-size:.9rem; color:var(--ink-soft);}
+  .contact-info a:hover{color:var(--ink);}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1.6rem;}
+  .form-field{display:flex; flex-direction:column; gap:.5rem; margin-bottom:1.6rem;}
+  .form-field label{font-size:.72rem; font-weight:700; text-transform:uppercase; letter-spacing:.06em; color:var(--ink-faint); font-family:'JetBrains Mono',monospace;}
+  .form-field input,.form-field select,.form-field textarea{border:none; border-bottom:1px solid var(--hairline); border-radius:0; padding:.6rem .1rem; font-family:'Inter',sans-serif; font-size:.98rem; background:transparent; color:var(--ink); transition:border-color .25s ease;}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none; border-color:var(--ink);}
+  .form-field textarea{resize:vertical; min-height:80px;}
+  .form-note{font-size:.8rem; color:var(--ink-faint); margin-top:1rem;}
+  .form-success{display:none; margin-top:1rem; background:rgba(27,122,77,.08); border:1px solid rgba(27,122,77,.25); color:var(--green-dark); border-radius:10px; padding:1rem 1.2rem; font-size:.9rem;}
+  .form-success.is-shown{display:block;}
+  .contact-form.is-submitted .form-fields-wrap{display:none;}
+  @media (max-width:860px){ .contact-wrap{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} }
+
+  /* Footer */
+  footer{background:var(--obsidian); color:#8B948F; padding:4rem 0 2rem; font-size:.88rem;}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2.5rem; padding-bottom:2.3rem; border-bottom:1px solid var(--hairline-dark);}
+  .footer-logo{display:flex; align-items:center; gap:.5rem; color:#fff; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.1rem; margin-bottom:.8rem;}
+  .footer-grid h4{color:#fff; font-size:.72rem; margin:0 0 1rem; font-weight:700; text-transform:uppercase; letter-spacing:.08em; font-family:'JetBrains Mono',monospace;}
+  .footer-nav{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.65rem;}
+  .footer-nav a:hover{color:#fff;}
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; padding-top:1.6rem; font-size:.78rem;}
+
+  @media (max-width:900px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .price-block{grid-template-columns:1fr;}
+    .price-cell{border-right:none; border-bottom:1px solid var(--hairline);}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{transition:none !important; opacity:1 !important; transform:none !important;}
+    .mask span{animation:none !important; transform:none !important;}
+  }
+</style>
+</head>
+<body>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="concept-banner">CONCEPT I: ATELIER · preview only, not deployed · <a href="/design-concepts/">back to all concepts</a></div>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="logo" href="/" aria-label="Trellis home">
+        <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+          <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="8" x2="12" y2="32"/><line x1="20" y1="8" x2="20" y2="32"/><line x1="28" y1="8" x2="28" y2="32"/>
+            <line x1="8" y1="12" x2="32" y2="12"/><line x1="8" y1="20" x2="32" y2="20"/><line x1="8" y1="28" x2="32" y2="28"/>
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+        </svg>
+        Trellis
+      </a>
+      <ul class="nav-links">
+        <li class="nav-item-drop">
+          <a href="#services">Services</a>
+          <div class="nav-dropdown">
+            <a href="#pricing">Website</a>
+            <a href="/social-media">Social Media</a>
+            <a href="/app-development">App Development</a>
+          </div>
+        </li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div style="display:flex; align-items:center; gap:1.5rem;">
+        <a class="nav-ghost" href="#">Account</a>
+        <a class="btn btn-primary" href="#">Book a Consultation <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grain"></div>
+    <div class="wrap hero-inner">
+      <span class="eyebrow">Web Design &amp; Development Studio</span>
+      <h1 class="display" style="margin-top:1.4rem;">
+        <span class="mask"><span style="animation-delay:.05s">Helping businesses of</span></span>
+        <span class="mask"><span style="animation-delay:.15s"><em>every size</em> thrive</span></span>
+        <span class="mask"><span style="animation-delay:.25s">online.</span></span>
+      </h1>
+      <div class="hero-sub-row" data-reveal>
+        <p>We partner with businesses at every stage: from first ideas to global expansion, ensuring your online presence grows with your ambitions.</p>
+        <div class="hero-cta">
+          <a href="#contact" class="btn btn-primary">Book a Consultation <span class="arrow">→</span></a>
+          <a href="#services" class="btn btn-ghost">See Our Services</a>
+        </div>
+      </div>
+      <div class="hero-anchor" data-reveal>
+        <div class="anchor-cells">
+          <span>🇿🇦 South Africa-based</span>
+          <span>Direct access to your developers</span>
+          <span>Fast turnaround</span>
+        </div>
+        <div class="scroll-cue"><span class="bob">↓</span> Scroll to explore</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="svc-layout">
+        <div class="svc-sticky" data-reveal>
+          <span class="eyebrow">What We Do</span>
+          <h2 style="font-size:clamp(1.9rem,3vw,2.5rem); margin:.9rem 0 1rem;">Everything your business needs to win online</h2>
+          <p class="lede">From your first website to ongoing upkeep, we handle the technical side so you can focus on running your business.</p>
+        </div>
+        <div class="svc-list" data-reveal>
+          <div class="svc-row"><span class="svc-num">01</span><div><h3>Business Websites</h3><p>A custom-designed, mobile-friendly website built to represent your brand and turn visitors into enquiries.</p></div></div>
+          <div class="svc-row"><span class="svc-num">02</span><div><h3>E-Commerce Websites</h3><p>Sell online with a fast, secure store that makes it easy to browse, choose, and buy.</p></div></div>
+          <div class="svc-row"><span class="svc-num">03</span><div><h3>Website Redesigns</h3><p>We'll modernize the design, speed, and structure without losing what already works.</p></div></div>
+          <div class="svc-row"><span class="svc-num">04</span><div><h3>Website Maintenance</h3><p>Ongoing updates, backups, and technical support so your site stays fast, secure, and online.</p></div></div>
+          <div class="svc-row"><span class="svc-num">05</span><div><h3>SEO Optimization</h3><p>Structured, fast-loading pages built to help your business get found on Google by the right customers.</p></div></div>
+          <div class="svc-row"><span class="svc-num">06</span><div><h3>App Development</h3><p>Modern, user-friendly apps that empower your brand and connect you with your audience.</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Our Work</span><h2>Industry demo projects</h2><p class="lede">Explore what a Trellis website looks like across different industries: each demo is a full working example of what we'd build for you.</p></div>
+      <div class="port-layout">
+        <div class="port-index" data-reveal>
+          <div class="port-row is-active" data-img="shots/service.jpg" data-url="trellis-demo.co.za/profix" data-href="/portfolio/service.html" data-name="ProFix Home Services">
+            <span class="port-row-idx"><span class="port-dot"></span>01</span>
+            <div><h3>ProFix Home Services</h3><p>Service-Based Business</p></div>
+            <span class="port-row-tag">Tier 1</span>
+          </div>
+          <div class="port-row" data-img="shots/medical.jpg" data-url="trellis-demo.co.za/brightsmile" data-href="/portfolio/medical.html" data-name="BrightSmile Dental">
+            <span class="port-row-idx"><span class="port-dot"></span>02</span>
+            <div><h3>BrightSmile Dental</h3><p>Doctor / Dental Practice</p></div>
+            <span class="port-row-tag">Tier 2</span>
+          </div>
+          <div class="port-row" data-img="shots/shipndrip.jpg" data-url="trellis-demo.co.za/kickcartel" data-href="/portfolio/shipndrip/index.html" data-name="Kick Cartel">
+            <span class="port-row-idx"><span class="port-dot"></span>03</span>
+            <div><h3>Kick Cartel</h3><p>Sneaker &amp; Streetwear Retail</p></div>
+            <span class="port-row-tag">Tier 2</span>
+          </div>
+          <div class="port-row" data-img="shots/sales.jpg" data-url="trellis-demo.co.za/urbanedge" data-href="/portfolio/sales.html" data-name="UrbanEdge Clothing">
+            <span class="port-row-idx"><span class="port-dot"></span>04</span>
+            <div><h3>UrbanEdge Clothing</h3><p>Sales-Based Business</p></div>
+            <span class="port-row-tag">Tier 3</span>
+          </div>
+          <div class="port-row" data-img="shots/jewellery.jpg" data-url="trellis-jewellery.vercel.app" data-href="https://trellis-jewellery.vercel.app/" data-name="Aurélion">
+            <span class="port-row-idx"><span class="port-dot"></span>05</span>
+            <div><h3>Aurélion</h3><p>Fine Jewelry &amp; Watches</p></div>
+            <span class="port-row-tag">Tier 3</span>
+          </div>
+        </div>
+        <div class="port-stage" data-reveal>
+          <div class="port-stage-frame" id="stageFrame">
+            <img src="shots/service.jpg" alt="ProFix Home Services" class="is-shown" id="stageImgA">
+            <img src="" alt="" id="stageImgB">
+          </div>
+          <div class="port-stage-meta">
+            <span class="port-stage-url mono" id="stageUrl">trellis-demo.co.za/profix</span>
+            <a href="/portfolio/service.html" target="_blank" rel="noopener" class="port-stage-open" id="stageOpen">Open Live Site ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="why-us">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Why Trellis</span><h2>The online partner your business deserves</h2><p class="lede">Whether you're launching your first website, scaling a growing company, or refreshing an established brand, Trellis delivers the quality, speed, and support to help you win online.</p></div>
+      <div class="grid-3-flush" data-reveal>
+        <div class="wu-cell"><span class="num mono">01</span><h3>Transparent, fixed pricing</h3><p>No hidden fees or surprise invoices: you'll know exactly what you're paying before we start.</p></div>
+        <div class="wu-cell"><span class="num mono">02</span><h3>Direct access to your developers</h3><p>Speak directly with the people building your site, not a sales rep or a support queue.</p></div>
+        <div class="wu-cell"><span class="num mono">03</span><h3>Fast turnaround</h3><p>We move quickly without cutting corners, up and running without long agency wait times.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="sec-head" data-reveal><span class="eyebrow">Simple, Transparent Pricing</span><h2>Three ways to get started</h2><p class="lede">Every package includes a custom website build and an optional ongoing care plan.</p></div>
+      <div class="price-block" data-reveal>
+        <div class="price-cell"><p class="tier">Starter</p><p class="amt">R499<span>/mo</span></p><p class="note">Website build included free</p><a href="#" class="btn btn-ghost">Get Started</a></div>
+        <div class="price-cell featured"><p class="tier">Growth<span class="badge">Most Popular</span></p><p class="amt">R999<span>/mo</span></p><p class="note">Website build included free</p><a href="#" class="btn btn-primary">Get Started</a></div>
+        <div class="price-cell"><p class="tier">Premium</p><p class="amt">R1,999<span>/mo</span></p><p class="note">Website build included free</p><a href="#" class="btn btn-ghost">Get Started</a></div>
+      </div>
+      <details class="compare" data-reveal>
+        <summary>Compare all plan features <span>↓</span></summary>
+        <table class="compare-table">
+          <thead><tr><th>Feature</th><th>Starter</th><th>Growth</th><th>Premium</th></tr></thead>
+          <tbody>
+            <tr><td>Pages</td><td>Up to 5</td><td>Up to 10</td><td>Unlimited</td></tr>
+            <tr><td>External links</td><td>Existing content only</td><td>Up to 5 self-generated</td><td>Self-generated included</td></tr>
+            <tr><td>Security</td><td>SSL certificate</td><td>SSL + advanced security</td><td>SSL + advanced security</td></tr>
+            <tr><td>Backups</td><td>1 every 2 weeks</td><td>2 per week</td><td>2 per week</td></tr>
+            <tr><td>Plugin updates</td><td>✓</td><td>✓</td><td>✓</td></tr>
+            <tr><td>Website updates</td><td>2/month</td><td>1/week</td><td>10/month</td></tr>
+            <tr><td>Analytical reports</td><td>—</td><td>Monthly</td><td>Monthly</td></tr>
+            <tr><td>Chatbot assistant</td><td>—</td><td>Personalized</td><td>Personalized</td></tr>
+          </tbody>
+        </table>
+      </details>
+      <div class="payment-trust" data-reveal>
+        <span>Secure payments powered by</span>
+        <img src="/assets/images/payment-logos/payfast.svg" alt="PayFast" />
+        <img src="/assets/images/payment-logos/visa.svg" alt="Visa" />
+        <img src="/assets/images/payment-logos/mastercard.svg" alt="Mastercard" />
+        <img src="/assets/images/payment-logos/amex.png" alt="American Express" />
+        <img src="/assets/images/payment-logos/instant-eft.png" alt="Instant EFT" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about-split">
+      <div class="about-copy" data-reveal>
+        <span class="eyebrow">Who You'll Work With</span>
+        <h2 style="font-size:clamp(1.9rem,3.2vw,2.5rem); margin:.9rem 0 1rem;">Meet the two people behind every Trellis website</h2>
+        <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site, from the first conversation to launch day and beyond.</p>
+      </div>
+      <div class="about-photos" data-reveal>
+        <div class="about-photo-card"><img src="/assets/images/Dev_Josh.jpeg" alt="Joshua Gorrah" /><div class="cap"><span class="role">Co-Founder</span><h3>Joshua Gorrah</h3></div></div>
+        <div class="about-photo-card"><img src="/assets/images/Dev_Henco.jpeg" alt="Henco Van Der Merwe" /><div class="cap"><span class="role">Co-Founder</span><h3>Henco Van Der Merwe</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:0;" id="contact">
+    <div class="wrap contact-wrap" data-reveal>
+      <div class="contact-left">
+        <span class="eyebrow">Get In Touch</span>
+        <h2 style="font-size:clamp(1.9rem,3.2vw,2.5rem); margin:.9rem 0 1rem;">Start the conversation.</h2>
+        <p>Send us a message or book a free consultation, whichever suits you best.</p>
+        <div class="mode-toggle">
+          <button type="button" class="mode-pill is-active" id="modeMessage" onclick="setContactMode('message')">Send a Message</button>
+          <button type="button" class="mode-pill" id="modeBooking" onclick="setContactMode('booking')">Book a Consultation</button>
+        </div>
+        <div class="contact-info">
+          <a href="mailto:info.trellishub@gmail.com">info.trellishub@gmail.com</a>
+          <a href="tel:+27726738838">+27 72 673 8838</a>
+          <a href="tel:+27636809823">+27 63 680 9823</a>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="form-fields-wrap">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fName">Full name</label>
+              <input type="text" id="fName" name="name" required placeholder="Jane Dlamini" />
+            </div>
+            <div class="form-field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" required placeholder="jane@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fPhone">Phone (optional)</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+27 71 234 5678" />
+            </div>
+            <div class="form-field">
+              <label for="fService">I'm interested in</label>
+              <select id="fService" name="service">
+                <option>Business Website</option>
+                <option>E-Commerce Website</option>
+                <option>Website Redesign</option>
+                <option>Website Maintenance</option>
+                <option>SEO Optimization</option>
+                <option>App Development</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" id="bookingFields" style="display:none;">
+            <div class="form-field">
+              <label for="fDate">Preferred date</label>
+              <input type="date" id="fDate" name="date" />
+            </div>
+            <div class="form-field">
+              <label for="fTime">Preferred time</label>
+              <input type="time" id="fTime" name="time" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="fMessage" id="messageLabel">Message</label>
+            <textarea id="fMessage" name="message" rows="4" placeholder="Tell us a bit about your business and what you need."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn">Send Message <span class="arrow">→</span></button>
+          <p class="form-note">We typically reply within 24 hours.</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <strong>Thanks, <span id="successName">there</span>!</strong> Your request has been received. We'll be in touch shortly.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+              <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="8" x2="12" y2="32"/><line x1="20" y1="8" x2="20" y2="32"/><line x1="28" y1="8" x2="28" y2="32"/>
+                <line x1="8" y1="12" x2="32" y2="12"/><line x1="8" y1="20" x2="32" y2="20"/><line x1="8" y1="28" x2="32" y2="28"/>
+              </g>
+              <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+            </svg>
+            Trellis
+          </div>
+          <p>Everything your business needs to win online.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-nav">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#pricing">Website</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-nav">
+            <li><a href="mailto:info.trellishub@gmail.com">info.trellishub@gmail.com</a></li>
+            <li><a href="tel:+27726738838">+27 72 673 8838</a></li>
+            <li><a href="tel:+27636809823">+27 63 680 9823</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-nav">
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-of-service">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Trellishub. All rights reserved.</span>
+        <span>Trellis (Pty) Ltd · Reg. 2026/534252/07</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if(!reduceMotion && window.Lenis){
+      try{
+        const lenis = new Lenis({ lerp: 0.1, smoothWheel: true });
+        function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      }catch(e){}
+    }
+
+    function setContactMode(mode){
+      const isBooking = mode === 'booking';
+      document.getElementById('modeMessage').classList.toggle('is-active', !isBooking);
+      document.getElementById('modeBooking').classList.toggle('is-active', isBooking);
+      document.getElementById('bookingFields').style.display = isBooking ? 'grid' : 'none';
+      document.getElementById('messageLabel').textContent = isBooking ? 'Anything we should know before the call?' : 'Message';
+      document.getElementById('submitBtn').childNodes[0].textContent = isBooking ? 'Request Consultation ' : 'Send Message ';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      document.getElementById('successName').textContent = name || 'there';
+      this.classList.add('is-submitted');
+      document.getElementById('formSuccess').classList.add('is-shown');
+    });
+
+    // Portfolio curated index crossfade
+    let stageToggle = false;
+    document.querySelectorAll('.port-row').forEach(row => {
+      function activate(){
+        document.querySelectorAll('.port-row').forEach(r => r.classList.remove('is-active'));
+        row.classList.add('is-active');
+        const imgA = document.getElementById('stageImgA');
+        const imgB = document.getElementById('stageImgB');
+        const next = stageToggle ? imgA : imgB;
+        const curr = stageToggle ? imgB : imgA;
+        next.src = row.dataset.img;
+        next.alt = row.dataset.name;
+        next.classList.add('is-shown');
+        curr.classList.remove('is-shown');
+        stageToggle = !stageToggle;
+        document.getElementById('stageUrl').textContent = row.dataset.url;
+        document.getElementById('stageOpen').href = row.dataset.href;
+      }
+      row.addEventListener('mouseenter', activate);
+      row.addEventListener('click', activate);
+    });
+
+    // Staggered scroll reveal
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          const siblings = Array.from(e.target.parentElement.children).filter(c => c.hasAttribute('data-reveal'));
+          const idx = siblings.indexOf(e.target);
+          e.target.style.transitionDelay = Math.min(idx * 70, 420) + 'ms';
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    // Scroll progress bar
+    const progressBar = document.getElementById('scrollProgress');
+    function updateProgress(){
+      const h = document.documentElement;
+      const scrollable = h.scrollHeight - h.clientHeight;
+      progressBar.style.width = (scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive:true });
+    updateProgress();
+  </script>
+</body>
+</html>

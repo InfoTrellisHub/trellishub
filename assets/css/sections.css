@@ -74,8 +74,8 @@
 .service-icon {
   width: 44px;
   height: 44px;
-  border-radius: var(--radius-sm);
-  background: var(--color-green-100);
+  border-radius: 12px;
+  background: var(--color-green-600);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -85,7 +85,110 @@
 .service-icon svg {
   width: 22px;
   height: 22px;
+  color: #fff;
+}
+
+/* Services — flat list (flagship homepage) */
+.svc-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-5) var(--space-6);
+}
+
+.svc-row {
+  display: flex;
+  gap: var(--space-3);
+  align-items: flex-start;
+}
+
+.svc-row .service-icon {
+  flex-shrink: 0;
+  margin-bottom: 0;
+}
+
+.svc-row h3 {
+  margin-bottom: 0.4rem;
+  transition: color var(--transition-fast);
+}
+
+.svc-row:hover h3 {
   color: var(--color-green-700);
+}
+
+.svc-row p {
+  margin: 0;
+}
+
+@media (max-width: 700px) {
+  .svc-list {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Why Us — flat reason grid (flagship homepage) */
+.reason-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-5);
+}
+
+.reason-card h3 {
+  margin-bottom: 0.5rem;
+}
+
+.reason-card p {
+  margin: 0;
+}
+
+.reason-ico {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--color-green-100);
+  color: var(--color-green-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.reason-ico svg {
+  width: 20px;
+  height: 20px;
+}
+
+@media (max-width: 860px) {
+  .reason-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .reason-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Contact form — emphasis card (flagship homepage) */
+.card-emphasis {
+  position: relative;
+  border: none;
+  border-radius: 26px;
+  box-shadow: 0 40px 90px -36px rgba(16, 36, 28, 0.45);
+  padding: 2.4rem 2.2rem;
+}
+
+.card-emphasis::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: linear-gradient(135deg, var(--color-green-600), var(--color-blue-600));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
 }
 
 /* Portfolio */

@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Concept J: Flagship | Trellishub</title>
+<meta name="description" content="Trellishub builds professional websites for startups, small, medium, and large businesses in South Africa. Get your business online with Trellishub." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#1B7A4D" />
+
+<meta property="og:title" content="Trellishub | Business Websites South Africa" />
+<meta property="og:description" content="Trellishub builds professional websites for startups, small, medium, and large businesses in South Africa. Get your business online with Trellishub." />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://www.trellishub.co.za/" />
+<meta property="og:image" content="https://www.trellishub.co.za/favicon.svg" />
+
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Trellishub | Business Websites South Africa" />
+<meta name="twitter:description" content="Trellishub builds professional websites for startups, small, medium, and large businesses in South Africa. Get your business online with Trellishub." />
+<meta name="twitter:image" content="https://www.trellishub.co.za/favicon.svg" />
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<style>
+  :root{
+    --stone:#F5F5F7; --white:#FFFFFF; --ink:#101313; --muted:#6E6E73; --faint:#86868B;
+    --border:rgba(0,0,0,.08);
+    --green:#1B7A4D; --green-deep:#0C3D27; --green-tint:#E3F3EA; --blue:#1E5BB8; --danger:#C2483B;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --fs-xs:.75rem; --fs-sm:.875rem; --fs-base:1rem; --fs-md:1.25rem; --fs-xl:clamp(1.9rem,3.2vw,2.5rem);
+  }
+  *{box-sizing:border-box;}
+  body{margin:0; background:var(--white); color:var(--ink); font-family:'Inter',system-ui,-apple-system,sans-serif; line-height:1.5; font-size:17px; font-variant-numeric:slashed-zero; -webkit-font-smoothing:antialiased; overflow-x:hidden; max-width:100vw;}
+  h1,h2,h3{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; letter-spacing:-.03em; margin:0;}
+  .accent{color:#fff; border-bottom:5px solid var(--blue); padding-bottom:.04em;}
+  a{color:inherit; text-decoration:none;}
+  .wrap{max-width:1180px; margin:0 auto; padding:0 1.6rem;}
+  .center{text-align:center;}
+
+  .eyebrow{display:inline-flex; align-items:center; gap:.55rem; font-size:var(--fs-sm); font-weight:600; color:var(--green-deep); background:var(--green-tint); border:1px solid transparent; border-radius:999px; padding:.5rem 1.05rem .5rem .8rem;}
+  .eyebrow svg{flex-shrink:0; color:var(--green);}
+  .eyebrow.on-dark{background:rgba(255,255,255,.1); border-color:rgba(255,255,255,.28); color:#fff;}
+  .eyebrow.on-dark svg{color:#fff;}
+
+  .concept-banner{background:var(--ink); color:#fff; text-align:center; padding:.6rem 1rem; font-size:var(--fs-sm);}
+  .concept-banner a{color:#9BE4BB; text-decoration:underline;}
+  .scroll-progress{position:fixed; top:0; left:0; height:2px; width:0%; background:var(--green); z-index:60;}
+
+  [data-reveal]{opacity:0; transform:translateY(16px); transition:opacity .7s var(--ease), transform .7s var(--ease);}
+  [data-reveal].is-in{opacity:1; transform:translateY(0);}
+
+  header.nav{position:sticky; top:0; z-index:30; background:#fff; border-bottom:2px solid transparent; border-image:linear-gradient(90deg, var(--green), var(--blue) 50%, var(--green) 100%) 1; transition:background .4s ease, box-shadow .4s ease;
+    --nav-link:var(--muted); --nav-link-h:var(--green); --nav-ghost:var(--muted); --nav-dd-bg:#fff; --nav-dd-text:var(--ink);}
+  header.nav.is-scrolled{box-shadow:0 8px 30px -16px rgba(0,0,0,.14);}
+  .nav-row{display:flex; align-items:center; justify-content:space-between; padding:1rem 0; transition:padding .35s var(--ease);}
+  header.nav.is-scrolled .nav-row{padding:.68rem 0;}
+  .logo{display:flex; align-items:center; gap:.5rem; font-size:var(--fs-md); font-weight:800; color:var(--ink); transition:color .4s ease; opacity:0; animation:navIn .6s var(--ease) 1.95s forwards;}
+  .logo svg{filter:drop-shadow(0 2px 8px rgba(27,122,77,.35)); transition:transform .35s var(--ease);}
+  .logo:hover svg{transform:rotate(10deg) scale(1.08);}
+  .nav-links{display:flex; align-items:center; gap:2rem; list-style:none; margin:0; padding:0; font-size:var(--fs-sm); font-weight:500; opacity:0; animation:navIn .6s var(--ease) 2.05s forwards;}
+  .nav-links > li > a{position:relative; color:var(--nav-link); transition:color .2s ease; padding-bottom:.2rem;}
+  .nav-links > li > a::after{content:""; position:absolute; left:0; right:0; bottom:0; height:2px; background:var(--green); transform:scaleX(0); transform-origin:left; transition:transform .25s var(--ease);}
+  .nav-links > li > a:hover{color:var(--nav-link-h);}
+  .nav-links > li > a:hover::after{transform:scaleX(1);}
+  .nav-links > li > a.is-active{color:var(--nav-link-h);}
+  .nav-links > li > a.is-active::after{transform:scaleX(1);}
+  @keyframes navIn{ from{ opacity:0; transform:translateY(-10px); } to{ opacity:1; transform:translateY(0); } }
+  .nav-item-drop{position:relative;}
+  .nav-dropdown{position:absolute; top:150%; left:50%; transform:translateX(-50%) translateY(4px); background:var(--nav-dd-bg); border:1px solid var(--border); border-radius:14px; box-shadow:0 20px 44px -16px rgba(0,0,0,.18); padding:.4rem; min-width:190px; opacity:0; visibility:hidden; transition:opacity .25s var(--ease), transform .25s var(--ease), visibility .25s var(--ease);}
+  .nav-item-drop:hover .nav-dropdown{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
+  .nav-dropdown a{display:block; padding:.6rem .8rem; border-radius:9px; font-size:var(--fs-sm); color:var(--nav-dd-text);}
+  .nav-dropdown a:hover{background:var(--stone);}
+  .nav-ghost{font-weight:500; color:var(--nav-ghost); font-size:var(--fs-sm); transition:color .2s ease;}
+  .nav-ghost:hover{color:var(--blue);}
+  .nav-actions{display:flex; align-items:center; gap:1.4rem; opacity:0; animation:navIn .6s var(--ease) 2.15s forwards;}
+
+  .nav-burger{display:none; flex-direction:column; justify-content:center; gap:5px; width:36px; height:36px; padding:0; border:none; background:transparent; cursor:pointer; opacity:0; animation:navIn .6s var(--ease) 2.15s forwards;}
+  .nav-burger span{display:block; width:22px; height:2px; border-radius:2px; background:var(--ink); transition:transform .3s var(--ease), opacity .3s var(--ease);}
+  header.nav.nav-open .nav-burger span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+  header.nav.nav-open .nav-burger span:nth-child(2){opacity:0;}
+  header.nav.nav-open .nav-burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+
+  @media (max-width:880px){
+    .nav-burger{display:flex;}
+    .nav-row{flex-wrap:wrap;}
+    .nav-links, .nav-actions{
+      display:none; flex-basis:100%; width:100%; max-height:70svh; overflow-y:auto;
+    }
+    header.nav.nav-open .nav-links, header.nav.nav-open .nav-actions{display:flex;}
+    .nav-links{flex-direction:column; align-items:stretch; gap:0; padding:.6rem 0 0; border-top:1px solid var(--border);}
+    .nav-links > li{width:100%;}
+    .nav-links > li > a{display:block; padding:.9rem 1.6rem;}
+    .nav-links > li > a::after{display:none;}
+    .nav-links > li > a.is-active{background:var(--green-tint); color:var(--green-deep);}
+    .nav-item-drop{position:static;}
+    .nav-dropdown{position:static; opacity:1; visibility:visible; transform:none; box-shadow:none; border:none; border-radius:0; background:var(--stone); margin:0; padding:.2rem 0 .4rem;}
+    .nav-item-drop:hover .nav-dropdown{transform:none;}
+    .nav-dropdown a{padding:.7rem 1.6rem .7rem 2.4rem;}
+    .nav-actions{flex-direction:column; align-items:stretch; gap:0; padding:.8rem 1.6rem 1.2rem; border-top:1px solid var(--border);}
+    .nav-actions #navAuthSlot, .nav-actions .nav-ghost{width:100%;}
+    .nav-actions .nav-ghost{display:block; padding:.7rem 0; text-align:center;}
+    .nav-actions .btn{width:100%; justify-content:center; margin-top:.4rem;}
+  }
+
+  .btn{border-radius:999px; padding:.8rem 1.7rem; font-weight:700; font-size:var(--fs-sm); display:inline-flex; align-items:center; gap:.4rem; transition:background-color .25s var(--ease), box-shadow .25s var(--ease), transform .25s var(--ease), border-color .25s var(--ease); border:1.5px solid transparent; cursor:pointer; white-space:nowrap;}
+  .btn-primary{background:#fff; color:var(--green-deep);}
+  .btn-primary:hover{background:#E9F6EE; transform:translateY(-1px);}
+  .btn-solid{background:var(--green); color:#fff; box-shadow:0 10px 24px -10px rgba(27,122,77,.55);}
+  .btn-solid:hover{box-shadow:0 14px 30px -10px rgba(27,122,77,.7); transform:translateY(-1px);}
+  .btn-outline{border-color:var(--ink); color:var(--ink); background:transparent;}
+  .btn-outline:hover{background:rgba(0,0,0,.04);}
+  .btn-outline-light{border-color:rgba(255,255,255,.4); color:#fff; background:rgba(255,255,255,.06);}
+  .btn-outline-light:hover{background:rgba(255,255,255,.16);}
+  .btn-sm{padding:.55rem 1.2rem; font-size:var(--fs-sm);}
+
+  /* Intro */
+  .intro{position:fixed; inset:0; z-index:100; background:radial-gradient(ellipse 70% 60% at 50% 32%, rgba(27,122,77,.1), transparent 60%), var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1.6rem; perspective:1000px; animation:introOut .5s var(--ease) 1.75s forwards;}
+  .cube{position:relative; width:160px; height:160px; transform-style:preserve-3d; animation:introRoll 1.05s cubic-bezier(.3,.9,.3,1) forwards;}
+  .cube-face{position:absolute; inset:0; width:160px; height:160px; border-radius:24px; display:flex; align-items:center; justify-content:center; backface-visibility:hidden; box-shadow:inset 0 0 0 1px rgba(0,0,0,.04);}
+  .cube-face.face-front{background:#fff; transform:translateZ(80px);}
+  .cube-face.face-back{background:var(--green-deep); transform:rotateY(180deg) translateZ(80px);}
+  .cube-face.face-right{background:var(--green); transform:rotateY(90deg) translateZ(80px);}
+  .cube-face.face-left{background:var(--green-tint); transform:rotateY(-90deg) translateZ(80px);}
+  .cube-face.face-top{background:#fff; transform:rotateX(90deg) translateZ(80px);}
+  .cube-face.face-bottom{background:var(--ink); transform:rotateX(-90deg) translateZ(80px);}
+  .intro-word{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:2.4rem; color:var(--ink); opacity:0; transform:translateY(8px); animation:introWord .5s var(--ease) 1s forwards;}
+  @keyframes introRoll{
+    0%{ transform:translateX(-62vw) translateY(14px) rotateX(30deg) rotateY(-140deg) rotateZ(12deg); opacity:0; }
+    6%{ opacity:1; }
+    62%{ transform:translateX(6vw) translateY(-6px) rotateX(10deg) rotateY(380deg) rotateZ(-5deg); }
+    100%{ transform:translateX(0) translateY(0) rotateX(0deg) rotateY(360deg) rotateZ(0deg); }
+  }
+  @keyframes introWord{ to{ opacity:1; transform:translateY(0); } }
+  @keyframes introOut{ to{ opacity:0; visibility:hidden; } }
+
+  /* Hero */
+  .hero{position:relative; padding:9.5rem 0 6rem; overflow:hidden; background:var(--green);}
+  .hero-copy{position:relative; max-width:760px; margin:0 auto; text-align:center; padding:0 1.6rem; z-index:1;}
+  h1.display{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:clamp(2.6rem,5.2vw,4.3rem); line-height:1.08; letter-spacing:-.03em; margin:0; color:#fff;}
+  h1.display .mask{display:block; overflow:hidden;}
+  h1.display .mask > span{display:block; transform:translateY(110%); animation:lineUp .9s var(--ease) forwards;}
+  h1.display .mask:nth-child(1) span{animation-delay:2.1s;}
+  h1.display .mask:nth-child(2) span{animation-delay:2.19s;}
+  h1.display .mask:nth-child(3) span{animation-delay:2.28s;}
+  @keyframes lineUp{ to{ transform:translateY(0); } }
+  @keyframes fadeUp{ from{ opacity:0; transform:translateY(10px); } to{ opacity:1; transform:translateY(0); } }
+  .hero-copy p{opacity:0; color:rgba(255,255,255,.72); font-size:var(--fs-base); max-width:46ch; margin:1.3rem auto 2rem; animation:fadeUp .7s var(--ease) 2.7s forwards;}
+  .hero-cta{opacity:0; display:flex; gap:1rem; align-items:center; justify-content:center; animation:fadeUp .7s var(--ease) 2.83s forwards;}
+
+  .trust-band{background:var(--stone); padding:4.2rem 0 2.4rem;}
+  .trust-row{display:flex; justify-content:center; gap:2.4rem; flex-wrap:wrap; color:var(--muted); font-size:var(--fs-sm); font-weight:600;}
+  .trust-row span{display:inline-flex; align-items:center; gap:.5rem;}
+  .trust-row svg{color:var(--green); flex-shrink:0;}
+
+  /* Section rhythm */
+  .sec{padding:6rem 0;}
+  .sec-alt{background:var(--stone);}
+  .sec-dark{background:var(--green); color:#fff;}
+  .sec-head{max-width:640px; margin:0 auto 3.2rem; text-align:center;}
+  .sec-head h2{font-size:var(--fs-xl); margin:0 0 1rem;}
+  .sec-dark .sec-head h2{color:#fff;}
+  .lede{color:var(--muted); font-size:var(--fs-base); margin:0;}
+  .sec-dark .lede{color:rgba(255,255,255,.65);}
+
+  /* Services */
+  #services{background:linear-gradient(180deg, var(--green-tint) 0%, var(--green-tint) 12%, var(--white) 62%);}
+  .svc-list{display:grid; grid-template-columns:1fr 1fr; gap:2.4rem 3.2rem;}
+  .svc-row{display:flex; gap:1.3rem; align-items:flex-start;}
+  .svc-row h3{font-size:var(--fs-md); margin-bottom:.4rem; transition:color .2s ease;}
+  .svc-row:hover h3{color:var(--green-deep);}
+  .svc-row p{color:var(--muted); font-size:var(--fs-base); margin:0;}
+  .tile-dot{width:42px; height:42px; border-radius:12px; display:flex; align-items:center; justify-content:center; color:#fff; background:var(--green); flex-shrink:0;}
+  .svc-list .svc-row:nth-child(even) .tile-dot{background:var(--blue);}
+  .svc-list .svc-row:nth-child(even):hover h3{color:var(--blue);}
+  @media (max-width:700px){ .svc-list{grid-template-columns:1fr;} }
+
+  /* Portfolio cards — ported 1:1 from the real site's portfolio.js / sections.css */
+  #portfolio{background:linear-gradient(180deg, var(--stone) 0%, var(--stone) 15%, var(--green-tint) 100%);}
+  .port-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:1.4rem;}
+  .portfolio-card{position:relative; overflow:hidden; display:flex; flex-direction:column; background:var(--white); border-radius:18px; border-top:4px solid var(--green); box-shadow:0 1px 3px rgba(0,0,0,.06); transition:transform .3s var(--ease), box-shadow .3s var(--ease);}
+  .portfolio-card:hover{transform:translateY(-4px); box-shadow:0 26px 50px -26px rgba(0,0,0,.18);}
+  .portfolio-card--medical, .portfolio-card--multi{border-top-color:#0ea5e9;}
+  .portfolio-card--service{border-top-color:#1B7A4D;}
+  .portfolio-card--sales{border-top-color:#f97316;}
+  .portfolio-thumb-new{aspect-ratio:16/9; display:flex; align-items:center; justify-content:center; position:relative;}
+  .portfolio-card--medical .portfolio-thumb-new, .portfolio-card--multi .portfolio-thumb-new{background:linear-gradient(135deg,#e0f2fe 0%,#bae6fd 50%,#e0f9f0 100%);}
+  .portfolio-card--service .portfolio-thumb-new{background:linear-gradient(135deg,#e3f3ea 0%,#d1fae5 50%,#f0fdf4 100%);}
+  .portfolio-card--sales .portfolio-thumb-new{background:linear-gradient(135deg,#fff7ed 0%,#fed7aa 50%,#fef3c7 100%);}
+  .portfolio-thumb-icon{display:flex; align-items:center; justify-content:center; width:64px; height:64px; border-radius:50%; background:rgba(255,255,255,.75); box-shadow:0 2px 12px rgba(0,0,0,.08);}
+  .portfolio-card--medical .portfolio-thumb-icon svg, .portfolio-card--multi .portfolio-thumb-icon svg{color:#0284c7;}
+  .portfolio-card--service .portfolio-thumb-icon svg{color:#1B7A4D;}
+  .portfolio-card--sales .portfolio-thumb-icon svg{color:#ea580c;}
+  .portfolio-tier-badge{position:absolute; top:10px; left:10px; font-size:.7rem; font-weight:700; letter-spacing:.07em; text-transform:uppercase; padding:3px 8px; border-radius:4px; color:#fff;}
+  .portfolio-card--service .portfolio-tier-badge{background:#1B7A4D;}
+  .portfolio-card--medical .portfolio-tier-badge, .portfolio-card--multi .portfolio-tier-badge{background:#0284c7;}
+  .portfolio-card--sales .portfolio-tier-badge{background:#ea580c;}
+  .portfolio-card-body{padding:1.5rem; display:flex; flex-direction:column; gap:.6rem; flex:1;}
+  .portfolio-industry-tag{font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em;}
+  .portfolio-card--medical .portfolio-industry-tag, .portfolio-card--multi .portfolio-industry-tag{color:#0284c7;}
+  .portfolio-card--service .portfolio-industry-tag{color:#1B7A4D;}
+  .portfolio-card--sales .portfolio-industry-tag{color:#ea580c;}
+  .portfolio-card-title{font-size:var(--fs-md); font-weight:800; color:var(--ink); margin:0;}
+  .portfolio-card-desc{font-size:var(--fs-sm); color:var(--muted); margin:0; line-height:1.6;}
+  .portfolio-features{display:flex; flex-wrap:wrap; gap:.35rem; margin-top:.3rem;}
+  .portfolio-feature{font-size:.7rem; font-weight:600; padding:.2rem .6rem; border-radius:999px; background:var(--stone); color:var(--muted); border:1px solid var(--border);}
+  .portfolio-view-btn{margin-top:auto; text-align:center;}
+  .portfolio-demo-list{display:flex; flex-direction:column; gap:.7rem; margin-top:1.2rem;}
+  .portfolio-demo-option{display:flex; flex-direction:column; gap:.2rem; padding:1rem; border:1px solid var(--border); border-radius:12px; transition:border-color .2s ease, background .2s ease;}
+  .portfolio-demo-option:hover{border-color:var(--green); background:var(--stone);}
+  .portfolio-demo-option-tag{font-size:.7rem; font-weight:700; text-transform:uppercase; letter-spacing:.07em; color:var(--blue);}
+  .portfolio-demo-option-title{font-size:var(--fs-base); font-weight:700; color:var(--ink);}
+  .portfolio-demo-option-desc{font-size:var(--fs-sm); color:var(--muted); line-height:1.55;}
+  .portfolio-demo-option-cta{font-size:var(--fs-sm); font-weight:700; color:var(--green-deep);}
+  @media (max-width:900px){ .port-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:600px){ .port-grid{grid-template-columns:1fr;} }
+
+  /* Why us: reasons */
+  .reason-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:2.2rem;}
+  .reason-ico{width:38px; height:38px; border-radius:10px; background:var(--green-tint); color:var(--green-deep); display:flex; align-items:center; justify-content:center; margin-bottom:1.1rem;}
+  .reason-grid .reason-card:nth-child(2) .reason-ico{background:rgba(30,91,184,.1); color:var(--blue);}
+  .reason-card h3{font-size:var(--fs-md); margin-bottom:.5rem;}
+  .reason-card p{color:var(--muted); font-size:var(--fs-base); margin:0;}
+  @media (max-width:860px){ .reason-grid{grid-template-columns:1fr 1fr;} }
+  @media (max-width:560px){ .reason-grid{grid-template-columns:1fr;} }
+
+  /* Pricing */
+  .price-row{display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem;}
+  .price-card{background:var(--white); border:1.5px solid var(--border); border-radius:22px; padding:2.2rem 1.9rem; transition:transform .3s var(--ease), box-shadow .3s var(--ease);}
+  .price-card:hover{transform:translateY(-3px); box-shadow:0 30px 60px -26px rgba(0,0,0,.14);}
+  .price-card.featured{background:var(--green); border-color:var(--green); color:#fff; box-shadow:0 16px 40px -22px rgba(27,122,77,.5);}
+  .price-card.featured:hover{box-shadow:0 30px 60px -22px rgba(27,122,77,.6);}
+  .price-card .tier-row{display:flex; align-items:center; justify-content:space-between; margin-bottom:.4rem;}
+  .price-card .tier{font-weight:800; font-size:var(--fs-md);}
+  .price-card .amt{font-size:2.2rem; font-weight:800; margin:.6rem 0 .2rem; letter-spacing:-.02em;}
+  .price-card .amt span{font-size:var(--fs-xs); font-weight:500; color:var(--faint);}
+  .price-card.featured .amt span{color:rgba(255,255,255,.65);}
+  .price-card .note{font-size:var(--fs-sm); color:var(--muted); margin-bottom:1.5rem;}
+  .price-card.featured .note{color:rgba(255,255,255,.7);}
+  .price-card .btn{width:100%; justify-content:center; box-sizing:border-box; margin-bottom:1.6rem;}
+  .badge{display:inline-block; background:var(--ink); color:#fff; font-size:var(--fs-xs); font-weight:700; padding:.3rem .7rem; border-radius:999px;}
+  .price-card.featured .badge{background:var(--green-tint); color:var(--green-deep);}
+  .price-feats{list-style:none; margin:0; padding:1.4rem 0 0; border-top:1px solid var(--border); display:flex; flex-direction:column; gap:.7rem;}
+  .price-card.featured .price-feats{border-top-color:rgba(255,255,255,.18);}
+  .price-feats li{display:flex; align-items:flex-start; gap:.55rem; font-size:var(--fs-sm); color:var(--muted);}
+  .price-card.featured .price-feats li{color:rgba(255,255,255,.85);}
+  .price-feats li svg{flex-shrink:0; margin-top:.15rem; color:var(--green);}
+  .price-card.featured .price-feats li svg{color:#fff;}
+  .price-card.featured .btn-outline{border-color:rgba(255,255,255,.5); color:#fff; background:transparent;}
+  .price-card.featured .btn-outline:hover{background:rgba(255,255,255,.12);}
+
+  .payment-trust{display:flex; align-items:center; justify-content:center; gap:1.4rem; margin-top:2.6rem; padding-top:1.6rem; border-top:1px solid var(--border); flex-wrap:wrap;}
+  .payment-trust img{height:20px; width:auto; opacity:.65;}
+  .payment-trust span{font-size:var(--fs-sm); color:var(--muted); font-weight:500;}
+
+  .pricing-tabs{display:flex; justify-content:center; gap:.6rem; margin-bottom:2.6rem; flex-wrap:wrap;}
+  .pricing-tab{border:1.5px solid var(--border); background:var(--white); color:var(--muted); font-weight:700; font-size:var(--fs-sm); padding:.65rem 1.4rem; border-radius:999px; cursor:pointer; transition:border-color .2s ease, background-color .2s ease, color .2s ease;}
+  .pricing-tab:hover{border-color:var(--green);}
+  .pricing-tab.is-active{background:var(--green); border-color:var(--green); color:#fff;}
+  .pricing-tab[data-tab="app"]:hover{border-color:var(--blue);}
+  .pricing-tab[data-tab="app"].is-active{background:var(--blue); border-color:var(--blue);}
+  .price-group{display:none;}
+  .price-group.is-active{display:block;}
+  .price-care{font-size:var(--fs-xs); font-weight:700; color:var(--green); margin:-.9rem 0 1.2rem;}
+  .price-card.featured .price-care{color:#fff;}
+  .pricing-note{text-align:center; color:var(--muted); font-size:var(--fs-sm); max-width:52ch; margin:0 auto 2rem;}
+
+  /* About */
+  .about-split{display:grid; grid-template-columns:.95fr 1.05fr; gap:3.5rem; align-items:center;}
+  .about-copy p{color:var(--muted); font-size:var(--fs-base); max-width:40ch; margin-bottom:1.8rem;}
+  .about-photos{display:grid; grid-template-columns:1fr 1fr; gap:1.1rem;}
+  .about-photo-card{position:relative; border-radius:18px; overflow:hidden; box-shadow:0 30px 60px -28px rgba(0,0,0,.25); background:var(--stone);}
+  .about-photo-card img{width:100%; aspect-ratio:4/5; object-fit:cover; display:block;}
+  .about-photo-card .cap{position:absolute; left:.7rem; right:.7rem; bottom:.7rem; background:#fff; border-radius:12px; padding:.75rem .9rem; box-shadow:0 10px 24px -10px rgba(0,0,0,.3);}
+  .about-photo-card .role{font-size:var(--fs-xs); letter-spacing:.04em; text-transform:uppercase; color:var(--faint); font-weight:600;}
+  .about-photo-card h3{font-size:var(--fs-md); font-weight:800; margin:.15rem 0 0; color:var(--ink);}
+  @media (max-width:860px){ .about-split{grid-template-columns:1fr;} }
+
+  /* Contact: full-bleed dark */
+  .contact-split{display:grid; grid-template-columns:.9fr 1.1fr; gap:3.5rem; align-items:start;}
+  .contact-left h2{color:#fff;}
+  .contact-left p{color:rgba(255,255,255,.7); max-width:36ch; margin-bottom:1.8rem;}
+  .contact-left .contact-info{color:rgba(255,255,255,.8);}
+  .contact-left .contact-info a:hover{color:#fff;}
+  .contact-left .mode-pill{background:rgba(255,255,255,.08); border-color:rgba(255,255,255,.2); color:rgba(255,255,255,.75);}
+  .contact-left .mode-pill.is-active{background:#fff; color:var(--green-deep); border-color:#fff;}
+  .mode-toggle{display:flex; gap:.5rem; margin-bottom:2rem;}
+  .mode-pill{border:1.5px solid var(--border); background:var(--white); border-radius:999px; padding:.5rem 1.1rem; font-size:var(--fs-sm); font-weight:600; cursor:pointer; transition:border-color .25s ease, background-color .25s ease, color .25s ease; color:var(--muted);}
+  .contact-info{display:flex; flex-direction:column; gap:.7rem; font-size:var(--fs-sm); color:var(--muted);}
+  .contact-info a:hover{color:var(--ink);}
+  #contactForm{background:#fff; border-radius:26px; padding:2.6rem 2.4rem; box-shadow:0 40px 90px -28px rgba(0,0,0,.5), 0 0 0 1px rgba(255,255,255,.06); position:relative;}
+  #contactForm::before{content:""; position:absolute; inset:0; border-radius:26px; padding:1.5px; background:linear-gradient(135deg, var(--green), var(--blue)); -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; pointer-events:none;}
+  .form-row{display:grid; grid-template-columns:1fr 1fr; gap:1rem;}
+  .form-field{display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem;}
+  .form-field label{font-size:var(--fs-xs); font-weight:600; color:var(--muted);}
+  .form-field input,.form-field select,.form-field textarea{border:1.5px solid var(--border); border-radius:12px; padding:.75rem 1rem; font-family:'Inter',sans-serif; font-size:var(--fs-base); background:var(--white); color:var(--ink); transition:border-color .2s ease, background .2s ease, box-shadow .2s ease;}
+  .form-field input::placeholder,.form-field textarea::placeholder{color:var(--faint);}
+  .form-field select option{color:#000;}
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{outline:none; border-color:var(--green); background:var(--white); box-shadow:0 0 0 3px rgba(27,122,77,.15);}
+  .form-field input:invalid:not(:placeholder-shown){border-color:var(--danger);}
+  .form-field textarea{resize:vertical; min-height:88px;}
+  #contactForm .btn-primary{background:var(--green); color:#fff; box-shadow:0 14px 30px -12px rgba(27,122,77,.55);}
+  #contactForm .btn-primary:hover{background:var(--green-deep); box-shadow:0 18px 36px -12px rgba(27,122,77,.7);}
+  .form-note{text-align:center; font-size:var(--fs-sm); color:var(--muted); margin-top:.9rem;}
+  .form-success{display:none; margin-top:1rem; background:var(--green-tint); border:1px solid rgba(27,122,77,.3); color:var(--green-deep); border-radius:14px; padding:1rem 1.2rem; font-size:var(--fs-sm);}
+  .form-success.is-shown{display:block;}
+  .contact-form.is-submitted .form-fields-wrap{display:none;}
+  @media (max-width:860px){ .contact-split{grid-template-columns:1fr;} .form-row{grid-template-columns:1fr;} #contactForm{padding:2rem 1.6rem;} }
+
+  /* Footer */
+  footer{background:var(--green-deep); color:rgba(255,255,255,.55); padding:3.5rem 0 2rem; font-size:var(--fs-sm); border-top:2px solid var(--blue);}
+  .footer-grid{display:grid; grid-template-columns:1.4fr 1fr 1fr 1fr; gap:2.5rem; padding-bottom:2rem;}
+  .footer-logo{display:flex; align-items:center; gap:.5rem; color:#fff; font-weight:700; font-size:var(--fs-md); margin-bottom:.7rem;}
+  .footer-grid h4{color:#fff; font-size:var(--fs-xs); margin:0 0 .9rem; font-weight:600;}
+  .footer-nav{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:.55rem;}
+  .footer-nav a:hover{color:var(--blue);}
+  .footer-bottom{display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem; padding-top:1.6rem; border-top:1px solid rgba(30,91,184,.22); font-size:var(--fs-xs);}
+
+  @media (max-width:900px){
+    .footer-grid{grid-template-columns:1fr 1fr;}
+    .price-row{grid-template-columns:1fr;}
+    .reason-grid{grid-template-columns:1fr 1fr;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    [data-reveal]{transition:none !important; opacity:1 !important; transform:none !important;}
+    .intro{display:none !important;}
+    .hero-copy .eyebrow, h1.display .mask > span, .hero-copy p, .hero-cta{animation:none !important; opacity:1 !important; transform:none !important;}
+    .logo, .nav-links, .nav-actions{animation:none !important; opacity:1 !important; transform:none !important;}
+  }
+
+  /* Account system */
+  .pw-wrap{position:relative;}
+  .pw-wrap input{padding-right:2.6rem; width:100%; box-sizing:border-box;}
+  .pw-toggle{position:absolute; right:.4rem; top:50%; transform:translateY(-50%); background:none; border:none; cursor:pointer; color:var(--muted); padding:.4rem; display:flex; align-items:center; justify-content:center; border-radius:6px; transition:color .2s ease;}
+  .pw-toggle:hover{color:var(--ink);}
+  .btn-ghost{color:var(--muted); font-weight:500; font-size:var(--fs-sm); transition:color .2s ease;}
+  .btn-ghost:hover{color:var(--green);}
+  .btn-block{width:100%; justify-content:center;}
+  .nav-account-btn{display:flex; align-items:center; gap:.6rem; background:none; border:none; cursor:pointer; padding:.25rem .5rem .25rem .25rem; border-radius:999px; transition:background .2s ease;}
+  .nav-account-btn:hover{background:var(--stone);}
+  .nav-account-avatar{width:30px; height:30px; border-radius:50%; background:var(--blue); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:var(--fs-xs); flex-shrink:0;}
+  .nav-account-name{font-size:var(--fs-sm); font-weight:600; color:var(--ink);}
+
+  .panel-backdrop{position:fixed; inset:0; background:rgba(16,19,19,.4); z-index:109; opacity:0; pointer-events:none; transition:opacity .25s ease;}
+  .panel-backdrop.is-visible{opacity:1; pointer-events:auto;}
+  body.panel-open{overflow:hidden;}
+
+  .account-panel{position:fixed; top:0; right:0; height:100vh; height:100svh; width:400px; max-width:92vw; background:var(--white); box-shadow:0 30px 60px -20px rgba(0,0,0,.3); z-index:110; display:flex; flex-direction:column; transition:transform .3s var(--ease);}
+  .account-panel.is-hidden{transform:translateX(100%); pointer-events:none;}
+  .account-panel-header{display:flex; align-items:center; gap:1rem; padding:1.5rem 1.5rem 1rem; border-bottom:1px solid var(--border); flex-shrink:0;}
+  .account-panel-avatar{width:44px; height:44px; border-radius:50%; background:var(--green); color:#fff; display:flex; align-items:center; justify-content:center; font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:var(--fs-base); flex-shrink:0;}
+  .ap-user-meta{min-width:0; flex:1;}
+  .account-panel-name{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:var(--fs-base); color:var(--ink); margin:0 0 .1rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .account-panel-email{font-size:var(--fs-xs); color:var(--muted); margin:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .account-panel-close{background:none; border:none; font-size:1.5rem; line-height:1; cursor:pointer; color:var(--muted); padding:.4rem; border-radius:8px; transition:color .2s ease, background .2s ease; flex-shrink:0;}
+  .account-panel-close:hover{color:var(--ink); background:var(--stone);}
+
+  .ap-tabs{display:flex; border-bottom:1px solid var(--border); flex-shrink:0; padding:0 1rem;}
+  .ap-tab{flex:1; background:none; border:none; padding:1rem .4rem; font-weight:600; font-size:var(--fs-xs); color:var(--muted); cursor:pointer; border-bottom:2px solid transparent; transition:color .2s ease, border-color .2s ease;}
+  .ap-tab:hover{color:var(--ink);}
+  .ap-tab.is-active{color:var(--green);border-bottom-color:var(--green);}
+  .account-panel-body{flex:1; overflow-y:auto; overscroll-behavior:contain; padding:1.5rem;}
+  .ap-tab-panel{display:none;}
+  .ap-tab-panel.is-active{display:block;}
+  .account-panel-divider{height:1px; background:var(--border); margin:1rem 0;}
+
+  .panel-field{display:flex; flex-direction:column; gap:.4rem; margin-bottom:1rem;}
+  .panel-field-label{font-size:var(--fs-sm); font-weight:600; color:var(--ink);}
+  .ap-optional{font-weight:400; color:var(--muted);}
+  .panel-field input{padding:.65rem .9rem; border:1px solid var(--border); border-radius:10px; font-size:var(--fs-sm); font-family:'Inter',sans-serif; color:var(--ink); background:var(--white); transition:border-color .2s ease; width:100%; box-sizing:border-box;}
+  .panel-field input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(30,91,184,.15);}
+  .panel-field input:disabled{background:var(--stone); color:var(--muted); cursor:not-allowed;}
+  .ap-password-row{display:flex; align-items:center; justify-content:space-between; gap:.6rem; margin-bottom:.6rem;}
+  .ap-password-hint{font-size:var(--fs-xs); color:var(--muted); margin:.1rem 0 0;}
+  .btn-ghost-sm{background:none; border:1.5px solid var(--border); color:var(--ink); font-size:var(--fs-xs); font-weight:600; cursor:pointer; padding:.4rem .8rem; border-radius:8px; white-space:nowrap; transition:border-color .2s ease, color .2s ease;}
+  .btn-ghost-sm:hover{border-color:var(--blue); color:var(--blue);}
+  .ap-change-password-form{margin-top:.6rem;}
+
+  .ap-card{background:var(--stone); border-radius:14px; padding:1rem; margin-bottom:1rem;}
+  .ap-card:last-child{margin-bottom:0;}
+  .ap-card-header{display:flex; align-items:center; gap:.6rem; margin-bottom:.6rem;}
+  .ap-card-icon{width:30px; height:30px; border-radius:8px; background:rgba(27,122,77,.12); color:var(--green); display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .ap-card-title{font-size:var(--fs-sm); font-weight:600; color:var(--ink);}
+  .ap-card p{font-size:var(--fs-xs); color:var(--muted); line-height:1.5; margin:0;}
+  .ap-card-link{display:inline-flex; align-items:center; gap:.3rem; margin-top:.6rem; font-size:var(--fs-xs); font-weight:600; color:var(--green); text-decoration:none; transition:color .2s ease;}
+  .ap-card-link:hover{color:var(--blue);}
+  .ap-card-link svg{flex-shrink:0;}
+  .ap-card-note{display:flex; gap:.6rem; align-items:flex-start; background:var(--white); border-radius:8px; padding:.6rem; margin-top:.6rem;}
+  .ap-card-note svg{flex-shrink:0; color:var(--green); margin-top:1px;}
+  .ap-card-note p{font-size:var(--fs-xs); color:var(--ink);}
+
+  .ap-block-title{font-size:var(--fs-xs); font-weight:700; color:var(--muted); text-transform:uppercase; letter-spacing:.06em; margin:1.5rem 0 .6rem;}
+  .ap-block-title:first-child{margin-top:0;}
+  .panel-loading{color:var(--muted); font-size:var(--fs-sm); text-align:center; margin:1rem 0;}
+  .panel-info-row{display:flex; justify-content:space-between; align-items:flex-start; gap:.6rem; font-size:var(--fs-sm); margin-bottom:.6rem;}
+  .panel-info-row span:first-child{color:var(--muted); flex-shrink:0;}
+  .panel-info-row span:last-child{color:var(--ink); font-weight:500; text-align:right;}
+  .panel-status-badge{display:inline-flex; align-items:center; padding:.15rem .7rem; border-radius:999px; font-size:var(--fs-xs); font-weight:700; text-transform:uppercase; letter-spacing:.05em;}
+  .panel-status-badge.is-active{background:rgba(27,122,77,.12); color:var(--green);}
+  .panel-status-badge.is-inactive{background:var(--stone); color:var(--faint);}
+  .panel-status-badge.is-pending{background:#FEF9EC; color:#B8860B;}
+  .ap-proj-empty{font-size:var(--fs-xs); color:var(--muted); line-height:1.5;}
+
+  .ap-notif-item{display:flex; gap:.6rem; padding:.6rem 0; border-bottom:1px solid var(--border); font-size:var(--fs-sm); color:var(--ink);}
+  .ap-notif-item:last-child{border-bottom:none;}
+  .ap-notif-item .ap-notif-text{flex:1; line-height:1.4;}
+  .ap-notif-item .ap-notif-time{font-size:var(--fs-xs); color:var(--muted); white-space:nowrap; margin-top:2px;}
+
+  .ap-billing-invoice{display:flex; align-items:center; justify-content:space-between; gap:.6rem; padding:.6rem 0; border-bottom:1px solid var(--border);}
+  .ap-billing-invoice:last-child{border-bottom:none;}
+  .ap-billing-invoice-meta{display:flex; flex-direction:column; gap:2px;}
+  .ap-billing-invoice-num{font-size:var(--fs-sm); font-weight:600; color:var(--ink);}
+  .ap-billing-invoice-date,.ap-billing-invoice-desc{font-size:var(--fs-xs); color:var(--muted);}
+  .ap-billing-invoice-amount{font-size:var(--fs-sm); font-weight:600; color:var(--green);}
+
+  .account-panel-footer{flex-shrink:0; padding:1rem 1.5rem 1.5rem; border-top:1px solid var(--border);}
+  .ap-logout-btn{display:flex; align-items:center; gap:.6rem; width:100%; background:none; border:none; cursor:pointer; padding:.6rem; border-radius:10px; font-size:var(--fs-sm); font-weight:600; color:var(--danger); transition:background .2s ease; text-align:left;}
+  .ap-logout-btn:hover{background:#FEF2F2;}
+  .ap-logout-confirm{margin-top:.6rem; background:#FEF2F2; border:1px solid #FECACA; border-radius:10px; padding:1rem;}
+  .ap-logout-confirm p{font-size:var(--fs-sm); color:var(--ink); margin:0 0 .8rem; text-align:center;}
+  .ap-confirm-btns{display:flex; gap:.5rem;}
+
+  .account-panel .btn-primary,.modal-panel .btn-primary{background:var(--green); color:#fff; box-shadow:0 10px 24px -10px rgba(27,122,77,.4);}
+  .account-panel .btn-primary:hover,.modal-panel .btn-primary:hover{box-shadow:0 14px 30px -10px rgba(27,122,77,.55);}
+  .account-panel .btn-secondary{background:var(--white); color:var(--ink); border-color:var(--border);}
+  .account-panel .btn-secondary:hover{border-color:var(--blue); color:var(--blue);}
+  .ap-btn-secondary{background:none; border:1.5px solid var(--green); color:var(--green); padding:.6rem 1rem; border-radius:8px; font-size:var(--fs-sm); font-weight:600; cursor:pointer; transition:background .2s ease;}
+  .ap-btn-secondary:hover{background:rgba(27,122,77,.08);}
+  @media (max-width:480px){ .account-panel{width:100vw; max-width:100vw;} .nav-account-name{display:none;} }
+
+  .modal-overlay{position:fixed; inset:0; background:rgba(16,19,19,.5); display:flex; align-items:center; justify-content:center; padding:1rem; z-index:111; opacity:0; pointer-events:none; transition:opacity .25s ease;}
+  .modal-overlay.is-open{opacity:1; pointer-events:auto;}
+  .modal-panel{background:var(--white); border-radius:20px; box-shadow:0 40px 80px -24px rgba(0,0,0,.35); max-width:420px; width:100%; max-height:90vh; max-height:90svh; overflow-y:auto; padding:2rem; position:relative; transform:scale(.96); transition:transform .25s var(--ease);}
+  .modal-overlay.is-open .modal-panel{transform:scale(1);}
+  .modal-close{position:absolute; top:1rem; right:1rem; background:none; border:none; cursor:pointer; font-size:1.4rem; color:var(--muted); line-height:1;}
+  .modal-close:hover{color:var(--ink);}
+  .auth-modal h2{font-size:var(--fs-xl); margin-bottom:.4rem;}
+  .auth-modal .auth-subtext{font-size:var(--fs-sm); color:var(--muted); margin:0 0 1.2rem;}
+  .auth-tabs{display:flex; border-bottom:1px solid var(--border); margin-bottom:1.2rem;}
+  .auth-tab{flex:1; background:none; border:none; padding:.7rem; font-weight:600; font-size:var(--fs-sm); color:var(--muted); cursor:pointer; border-bottom:2px solid transparent;}
+  .auth-tab.is-active{color:var(--green); border-bottom-color:var(--green);}
+  .auth-panel{display:none;}
+  .auth-panel.is-active{display:block;}
+  .auth-forgot{text-align:right; font-size:var(--fs-xs); margin-top:-.5rem; margin-bottom:.8rem;}
+  .auth-forgot a{color:var(--green); font-weight:600;}
+  .field{margin-bottom:1rem;}
+  .field label{display:block; font-weight:600; font-size:var(--fs-sm); margin-bottom:.35rem; color:var(--ink);}
+  .field input{width:100%; padding:.75rem .9rem; border:1px solid var(--border); border-radius:10px; background:var(--white); color:var(--ink); font-family:'Inter',sans-serif; font-size:var(--fs-sm); box-sizing:border-box; transition:border-color .2s ease;}
+  .field input:focus{outline:none; border-color:var(--blue); box-shadow:0 0 0 3px rgba(30,91,184,.15);}
+  .form-status{padding:.65rem .9rem; border-radius:10px; font-size:var(--fs-sm); margin-top:.6rem; display:none;}
+  .form-status.is-success{display:block; background:rgba(27,122,77,.1); color:var(--green-deep);}
+  .form-status.is-error{display:block; background:#FBEAE8; color:var(--danger);}
+</style>
+</head>
+<body>
+  <div class="intro" aria-hidden="true">
+    <div class="cube">
+      <div class="cube-face face-front">
+        <svg width="86" height="86" viewBox="0 0 40 40">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+          <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="8" x2="12" y2="32"/>
+            <line x1="20" y1="8" x2="20" y2="32"/>
+            <line x1="28" y1="8" x2="28" y2="32"/>
+            <line x1="8" y1="12" x2="32" y2="12"/>
+            <line x1="8" y1="20" x2="32" y2="20"/>
+            <line x1="8" y1="28" x2="32" y2="28"/>
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+        </svg>
+      </div>
+      <div class="cube-face face-back"></div>
+      <div class="cube-face face-right"></div>
+      <div class="cube-face face-left"></div>
+      <div class="cube-face face-top"></div>
+      <div class="cube-face face-bottom"></div>
+    </div>
+    <span class="intro-word">Trellis</span>
+  </div>
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="concept-banner">CONCEPT J: FLAGSHIP · preview only, not deployed · <a href="/design-concepts/">back to all concepts</a></div>
+
+  <header class="nav">
+    <div class="wrap nav-row">
+      <a class="logo" href="/" aria-label="Trellis home">
+        <svg width="26" height="26" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+          <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="8" x2="12" y2="32"/>
+            <line x1="20" y1="8" x2="20" y2="32"/>
+            <line x1="28" y1="8" x2="28" y2="32"/>
+            <line x1="8" y1="12" x2="32" y2="12"/>
+            <line x1="8" y1="20" x2="32" y2="20"/>
+            <line x1="8" y1="28" x2="32" y2="28"/>
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+        </svg>
+        Trellis
+      </a>
+      <ul class="nav-links" id="navLinksList">
+        <li><a href="#pricing" onclick="setPricingTab('website')">Website</a></li>
+        <li><a href="#pricing" onclick="setPricingTab('social')">Social Media</a></li>
+        <li><a href="#pricing" onclick="setPricingTab('app')">App Development</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#why-us">Why Us</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+      <div class="nav-actions">
+        <div id="navAuthSlot"><a href="#" class="nav-ghost" id="navLoginLink">Account</a></div>
+        <a class="btn btn-solid btn-sm" href="#contact">Book a Consultation</a>
+      </div>
+      <button class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinksList">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-copy">
+      <h1 class="display">
+        <span class="mask"><span>Helping businesses</span></span>
+        <span class="mask"><span>of <span class="accent">every size</span> thrive</span></span>
+        <span class="mask"><span>online.</span></span>
+      </h1>
+      <p>We partner with businesses at every stage: from first ideas to global expansion, ensuring your online presence grows with your ambitions.</p>
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Book a Consultation</a>
+        <a href="#services" class="btn btn-outline-light">See Our Services</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="trust-band">
+    <div class="wrap trust-row">
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.5 2.5L16 9"/></svg>South Africa-based</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5.5 20c0-3.6 2.9-6.5 6.5-6.5s6.5 2.9 6.5 6.5"/></svg>Direct access to your developers</span>
+      <span><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h7l-1 8 10-12h-7l1-8Z"/></svg>Fast turnaround</span>
+    </div>
+  </div>
+
+  <section class="sec" id="services">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Everything your business needs to win online</h2>
+        <p class="lede">From your first website to ongoing upkeep, we handle the technical side so you can focus on running your business.</p>
+      </div>
+      <div class="svc-list" data-reveal>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div><div><h3>Business Websites</h3><p>A custom-designed, mobile-friendly website built to represent your brand and turn visitors into enquiries.</p></div></div>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div><div><h3>E-Commerce Websites</h3><p>Sell online with a fast, secure store that makes it easy to browse, choose, and buy.</p></div></div>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 4v4h-4"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 20v-4h4"/></svg></div><div><h3>Website Redesigns</h3><p>We'll modernize the design, speed, and structure without losing what already works.</p></div></div>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.1-3.1a5 5 0 0 1-6.7 6.7l-6.7 6.7a2 2 0 0 1-2.8-2.8l6.7-6.7a5 5 0 0 1 6.7-6.7Z"/></svg></div><div><h3>Maintenance</h3><p>Ongoing updates, backups, and support so your site stays fast and secure.</p></div></div>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="10" cy="10" r="6.5"/><line x1="19" y1="19" x2="14.8" y2="14.8"/></svg></div><div><h3>SEO Optimization</h3><p>Fast-loading pages built to help your business get found on Google.</p></div></div>
+        <div class="svc-row"><div class="tile-dot"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div><h3>App Development</h3><p>Modern, user-friendly apps that connect you with your audience.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="portfolio">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>A demo for every tier</h2>
+        <p class="lede">Each of our three website tiers has a full working demo built to show you exactly what you'd get: explore the one closest to your industry.</p>
+      </div>
+      <div class="port-grid" data-reveal>
+        <div class="portfolio-card portfolio-card--service">
+          <div class="portfolio-thumb-new">
+            <span class="portfolio-tier-badge">Tier 1</span>
+            <div class="portfolio-thumb-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg></div>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-industry-tag">Service-Based Business</span>
+            <h3 class="portfolio-card-title">ProFix Home Services</h3>
+            <p class="portfolio-card-desc">A trust-focused website for a home services company with conversion-optimised layout, service areas, and instant quote requests.</p>
+            <div class="portfolio-features"><span class="portfolio-feature">Instant Quote</span><span class="portfolio-feature">Service Areas</span><span class="portfolio-feature">Trust Badges</span></div>
+            <a href="/portfolio/service.html" target="_blank" rel="noopener" class="btn btn-solid btn-sm portfolio-view-btn">View Demo</a>
+          </div>
+        </div>
+        <div class="portfolio-card portfolio-card--multi">
+          <div class="portfolio-thumb-new">
+            <span class="portfolio-tier-badge">Tier 2</span>
+            <div class="portfolio-thumb-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-industry-tag">Two Industries, One Tier</span>
+            <h3 class="portfolio-card-title">Doctor Practice &amp; Retail Storefront</h3>
+            <p class="portfolio-card-desc">Two full working examples of a Tier 2 build: pick the one closest to your industry to explore.</p>
+            <div class="portfolio-features"><span class="portfolio-feature">2 Live Demos</span><span class="portfolio-feature">Online Booking</span><span class="portfolio-feature">Cart &amp; Checkout</span></div>
+            <button type="button" class="btn btn-solid btn-sm portfolio-view-btn" data-demo-picker="multi">View Demo</button>
+          </div>
+        </div>
+        <div class="portfolio-card portfolio-card--sales">
+          <div class="portfolio-thumb-new">
+            <span class="portfolio-tier-badge">Tier 3</span>
+            <div class="portfolio-thumb-icon"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+          </div>
+          <div class="portfolio-card-body">
+            <span class="portfolio-industry-tag">Two Brands, One Tier</span>
+            <h3 class="portfolio-card-title">Clothing &amp; Fine Jewelry Storefront</h3>
+            <p class="portfolio-card-desc">Two full working examples of a Tier 3 build: pick the one closest to your industry to explore.</p>
+            <div class="portfolio-features"><span class="portfolio-feature">2 Live Demos</span><span class="portfolio-feature">Product Showcase</span><span class="portfolio-feature">Strong CTAs</span></div>
+            <button type="button" class="btn btn-solid btn-sm portfolio-view-btn" data-demo-picker="sales">View Demo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal-overlay" id="portfolioDemoOverlay">
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="portfolioDemoTitle">
+      <button type="button" class="modal-close" id="portfolioDemoClose" aria-label="Close">&times;</button>
+      <h2 id="portfolioDemoTitle" style="font-size:var(--fs-xl); margin-bottom:.4rem;"></h2>
+      <p id="portfolioDemoSubtext" style="color:var(--muted); font-size:var(--fs-sm); margin:0;"></p>
+      <div class="portfolio-demo-list" id="portfolioDemoList"></div>
+    </div>
+  </div>
+
+  <section class="sec" id="why-us">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>The online partner your business deserves at every stage</h2>
+        <p class="lede">Whether you're launching your first website, scaling a growing company, or refreshing an established brand, Trellis delivers the quality, speed, and support to help you win online.</p>
+      </div>
+      <div class="reason-grid" data-reveal>
+        <div class="reason-card">
+          <div class="reason-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9 8.6-8.6a2 2 0 0 1 1.4-.6H20a2 2 0 0 1 2 2v6.6a2 2 0 0 1-.6 1.4Z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></div>
+          <h3>Transparent, fixed pricing</h3>
+          <p>No hidden fees or surprise invoices: you'll know exactly what you're paying before we start, regardless of your business size.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <h3>Direct access to your developers</h3>
+          <p>Speak directly with the people building your site, not a sales rep, not a support queue, not an outsourced team.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <h3>Fast turnaround</h3>
+          <p>We move quickly without cutting corners, so your business is up and running online without the long agency wait times.</p>
+        </div>
+        <div class="reason-card">
+          <div class="reason-ico"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9Z"/></svg></div>
+          <h3>Built to grow with you</h3>
+          <p>Our Care Plan keeps your site updated, secure, and performing, so your web presence evolves as your business does.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-alt" id="pricing">
+    <div class="wrap">
+      <div class="sec-head" data-reveal>
+        <h2>Pick what your business needs</h2>
+        <p class="lede">Websites, social media management, or app development and care &mdash; every package is monthly, with no hidden fees.</p>
+      </div>
+
+      <div class="pricing-tabs" data-reveal>
+        <button type="button" class="pricing-tab is-active" data-tab="website" onclick="setPricingTab('website')">Websites</button>
+        <button type="button" class="pricing-tab" data-tab="social" onclick="setPricingTab('social')">Social Media</button>
+        <button type="button" class="pricing-tab" data-tab="app" onclick="setPricingTab('app')">App Development</button>
+      </div>
+
+      <div class="price-group is-active" id="pricing-website" data-reveal>
+        <div class="price-row">
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Starter</span></div>
+            <p class="amt">R499<span>/mo</span></p>
+            <p class="note">Website build included free</p>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL certificate</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups every 2 weeks</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Plugin updates</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 website updates/month</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-row"><span class="tier">Growth</span><span class="badge">Most Popular</span></div>
+            <p class="amt">R999<span>/mo</span></p>
+            <p class="note">Website build included free</p>
+            <a href="#contact" class="btn btn-primary">Get Started</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 10 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL + advanced security</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups 2x per week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 website update/week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly analytical reports</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Personalized chatbot assistant</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Premium</span></div>
+            <p class="amt">R1,999<span>/mo</span></p>
+            <p class="note">Website build included free</p>
+            <a href="#contact" class="btn btn-outline">Get Started</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL + advanced security</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups 2x per week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>10 website updates/month</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly analytical reports</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Personalized chatbot assistant</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-group" id="pricing-social" data-reveal>
+        <p class="pricing-note">Already on a Trellis website care plan? You get the lower monthly price shown below automatically. Prices have no VAT charged.</p>
+        <div class="price-row">
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Social Presence</span></div>
+            <p class="amt">R2,499<span>/mo</span></p>
+            <p class="price-care">With a care plan: R2,000/mo</p>
+            <p class="note">Up to 3 platforms: FB, IG + TikTok or LinkedIn</p>
+            <a href="#contact" class="btn btn-outline">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>8 designed posts</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4 stories</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Captions, hashtags &amp; scheduling</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Comment replies within 24 hrs, 7 days a week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>DMs forwarded to you</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly summary report</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-row"><span class="tier">Social Growth</span><span class="badge">Most Popular</span></div>
+            <p class="amt">R3,999<span>/mo</span></p>
+            <p class="price-care">With a care plan: R3,500/mo</p>
+            <p class="note">Up to 4 platforms: FB, IG, TikTok + LinkedIn</p>
+            <a href="#contact" class="btn btn-primary">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>12 designed posts</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>4 short-form Reels (edited from your clips)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>8 stories</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Comment &amp; DM handling, leads routed to WhatsApp/email</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly summary report</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Social Scale</span></div>
+            <p class="amt">R5,999<span>/mo</span></p>
+            <p class="price-care">With a care plan: R5,500/mo</p>
+            <p class="note">Up to 4 platforms of your choice</p>
+            <a href="#contact" class="btn btn-outline">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>16 to 20 designed posts</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>8 short-form Reels (edited from your clips)</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>12+ stories</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority inbox &amp; lead sorting</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly analytics report + 20-min strategy call</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="price-group" id="pricing-app" data-reveal>
+        <p class="pricing-note">Custom app builds are fixed-price after a free discovery call. Once your app is live, keep it online and supported with a monthly care plan:</p>
+        <div class="price-row">
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Care Essential</span></div>
+            <p class="amt">R999<span>/mo</span></p>
+            <p class="note">Keep it online and safe</p>
+            <a href="#contact" class="btn btn-outline">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Hosting management</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Weekly backups</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Uptime and security monitoring</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Routine updates &amp; bug fixes</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Email support, replies within 24 hrs</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-row"><span class="tier">Care Plus</span><span class="badge">Most Popular</span></div>
+            <p class="amt">R1,999<span>/mo</span></p>
+            <p class="note">Everything in Essential, with closer attention</p>
+            <a href="#contact" class="btn btn-primary">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Essential</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Daily backups</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Bug fixes included</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly performance check</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Care Pro</span></div>
+            <p class="amt">R3,999<span>/mo</span></p>
+            <p class="note">For growing apps</p>
+            <a href="#contact" class="btn btn-outline">Book a Free Consultation</a>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Everything in Plus</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority support, same-day replies</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Urgent outages looked at same day</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Performance improvements</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Quarterly review call</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="payment-trust" data-reveal>
+        <span>Secure payments powered by</span>
+        <img src="/assets/images/payment-logos/payfast.svg" alt="PayFast" />
+        <img src="/assets/images/payment-logos/visa.svg" alt="Visa" />
+        <img src="/assets/images/payment-logos/mastercard.svg" alt="Mastercard" />
+        <img src="/assets/images/payment-logos/amex.png" alt="American Express" />
+        <img src="/assets/images/payment-logos/instant-eft.png" alt="Instant EFT" />
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="about">
+    <div class="wrap about-split">
+      <div class="about-copy" data-reveal>
+        <h2 style="font-size:var(--fs-xl); margin:0 0 1rem;">We're the two founders behind every project. No agency, no layers.</h2>
+        <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site, from the first conversation to launch day and beyond.</p>
+      </div>
+      <div class="about-photos" data-reveal>
+        <div class="about-photo-card"><img src="/assets/images/Dev_Josh.jpeg" alt="Joshua Gorrah" loading="lazy" decoding="async" /><div class="cap"><span class="role">Co-Founder</span><h3>Joshua Gorrah</h3></div></div>
+        <div class="about-photo-card"><img src="/assets/images/Dev_Henco.jpeg" alt="Henco Van Der Merwe" loading="lazy" decoding="async" /><div class="cap"><span class="role">Co-Founder</span><h3>Henco Van Der Merwe</h3></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-dark" id="contact">
+    <div class="wrap contact-split" data-reveal>
+      <div class="contact-left">
+        <h2 style="font-size:var(--fs-xl); margin:0 0 1rem;">Start the conversation.</h2>
+        <p>Send us a message or book a free consultation, whichever suits you best.</p>
+        <div class="mode-toggle">
+          <button type="button" class="mode-pill is-active" id="modeMessage" onclick="setContactMode('message')">Send a Message</button>
+          <button type="button" class="mode-pill" id="modeBooking" onclick="setContactMode('booking')">Book a Consultation</button>
+        </div>
+        <div class="contact-info">
+          <a href="mailto:info.trellishub@gmail.com">info.trellishub@gmail.com</a>
+          <a href="tel:+27726738838">+27 72 673 8838</a>
+          <a href="tel:+27636809823">+27 63 680 9823</a>
+        </div>
+      </div>
+      <form id="contactForm">
+        <div class="form-fields-wrap">
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fName">Full name</label>
+              <input type="text" id="fName" name="name" required placeholder="Jane Dlamini" />
+            </div>
+            <div class="form-field">
+              <label for="fEmail">Email</label>
+              <input type="email" id="fEmail" name="email" required placeholder="jane@email.com" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-field">
+              <label for="fPhone">Phone (optional)</label>
+              <input type="tel" id="fPhone" name="phone" placeholder="+27 71 234 5678" />
+            </div>
+            <div class="form-field">
+              <label for="fService">I'm interested in</label>
+              <select id="fService" name="service">
+                <option>Business Website</option>
+                <option>E-Commerce Website</option>
+                <option>Website Redesign</option>
+                <option>Website Maintenance</option>
+                <option>SEO Optimization</option>
+                <option>App Development</option>
+                <option>Not sure yet</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row" id="bookingFields" style="display:none;">
+            <div class="form-field">
+              <label for="fDate">Preferred date</label>
+              <input type="date" id="fDate" name="date" />
+            </div>
+            <div class="form-field">
+              <label for="fTime">Preferred time</label>
+              <input type="time" id="fTime" name="time" />
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="fMessage" id="messageLabel">Message</label>
+            <textarea id="fMessage" name="message" rows="4" placeholder="Tell us a bit about your business and what you need."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="submitBtn" style="width:100%; justify-content:center;">Send Message</button>
+          <p class="form-note">We typically reply within 24 hours.</p>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <strong>Thanks, <span id="successName">there</span>!</strong> Your request has been received. We'll be in touch shortly.
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-logo">
+            <svg width="20" height="20" viewBox="0 0 40 40" aria-hidden="true">
+              <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+              <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+                <line x1="12" y1="8" x2="12" y2="32"/>
+                <line x1="20" y1="8" x2="20" y2="32"/>
+                <line x1="28" y1="8" x2="28" y2="32"/>
+                <line x1="8" y1="12" x2="32" y2="12"/>
+                <line x1="8" y1="20" x2="32" y2="20"/>
+                <line x1="8" y1="28" x2="32" y2="28"/>
+              </g>
+              <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+            </svg>
+            Trellis
+          </div>
+          <p>Everything your business needs to win online.</p>
+        </div>
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-nav">
+            <li><a href="#services">Services</a></li>
+            <li><a href="#portfolio">Portfolio</a></li>
+            <li><a href="#why-us">Why Us</a></li>
+            <li><a href="#pricing" onclick="setPricingTab('website')">Website</a></li>
+            <li><a href="/social-media">Social Media</a></li>
+            <li><a href="/app-development">App Development</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul class="footer-nav">
+            <li><a href="mailto:info.trellishub@gmail.com">info.trellishub@gmail.com</a></li>
+            <li><a href="tel:+27726738838">+27 72 673 8838</a></li>
+            <li><a href="tel:+27636809823">+27 63 680 9823</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Legal</h4>
+          <ul class="footer-nav">
+            <li><a href="/privacy-policy">Privacy Policy</a></li>
+            <li><a href="/terms-of-service">Terms of Service</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Trellishub. All rights reserved.</span>
+        <span>Trellis (Pty) Ltd · Reg. 2026/534252/07</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===== Account Panel ===== -->
+  <div id="accountPanel" class="account-panel is-hidden" role="complementary" aria-label="Account panel">
+    <div class="account-panel-header">
+      <div id="accountPanelAvatar" class="account-panel-avatar">?</div>
+      <div class="ap-user-meta">
+        <p id="accountPanelName" class="account-panel-name"></p>
+        <p id="accountPanelEmail" class="account-panel-email"></p>
+      </div>
+      <button id="accountPanelClose" class="account-panel-close" aria-label="Close panel">&times;</button>
+    </div>
+
+    <div class="ap-tabs" role="tablist">
+      <button class="ap-tab is-active" data-ap-tab="profile" role="tab" aria-selected="true">Profile</button>
+      <button class="ap-tab" data-ap-tab="projects" role="tab" aria-selected="false">Projects</button>
+      <button class="ap-tab" data-ap-tab="notifications" role="tab" aria-selected="false">Updates</button>
+      <button class="ap-tab" data-ap-tab="billing" role="tab" aria-selected="false">Billing</button>
+    </div>
+
+    <div class="account-panel-body">
+
+      <!-- Profile -->
+      <div class="ap-tab-panel is-active" data-ap-panel="profile">
+        <div class="panel-field">
+          <label class="panel-field-label">Full Name</label>
+          <input type="text" id="profileNameInput" autocomplete="name" />
+        </div>
+        <div class="panel-field">
+          <label class="panel-field-label">Email Address</label>
+          <input type="email" id="profileEmailDisplay" disabled />
+        </div>
+        <div class="panel-field">
+          <label class="panel-field-label">Company Name <span class="ap-optional">(optional)</span></label>
+          <input type="text" id="profileCompanyInput" autocomplete="organization" />
+        </div>
+        <button class="btn btn-primary btn-block" id="saveProfileBtn">Save Changes</button>
+        <div class="form-status" id="profileStatus" role="status"></div>
+
+        <div class="account-panel-divider"></div>
+
+        <div class="ap-password-row">
+          <div>
+            <p class="panel-field-label">Password</p>
+            <p class="ap-password-hint" id="profilePasswordHint">Secure &amp; active</p>
+          </div>
+          <button class="btn-ghost-sm" id="changePasswordBtn">Change</button>
+        </div>
+        <div class="ap-change-password-form" id="changePasswordForm" hidden>
+          <div class="panel-field">
+            <div class="pw-wrap">
+              <input type="password" id="settingsCurrentPassword" placeholder="Current password" autocomplete="current-password" />
+              <button type="button" class="pw-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <div class="panel-field">
+            <div class="pw-wrap">
+              <input type="password" id="settingsNewPassword" placeholder="New password (min. 8 chars)" autocomplete="new-password" />
+              <button type="button" class="pw-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button class="btn btn-secondary btn-block" id="changePasswordSubmit">Update Password</button>
+          <div class="form-status" id="passwordStatus" role="status"></div>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div class="ap-tab-panel" data-ap-panel="projects">
+        <div id="apProjectsContent">
+          <p class="panel-loading" style="margin:0">Loading&hellip;</p>
+        </div>
+      </div>
+
+      <!-- Notifications -->
+      <div class="ap-tab-panel" data-ap-panel="notifications">
+        <div id="apNotificationsContent">
+          <p class="panel-loading" style="margin:0">No notifications yet.</p>
+        </div>
+      </div>
+
+      <!-- Billing -->
+      <div class="ap-tab-panel" data-ap-panel="billing">
+        <div id="apBillingContent">
+          <p class="panel-loading" style="margin:0">Loading&hellip;</p>
+        </div>
+      </div>
+
+    </div><!-- /account-panel-body -->
+
+    <div class="account-panel-footer">
+      <button id="accountPanelLogout" class="ap-logout-btn">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Log Out
+      </button>
+      <div id="apLogoutConfirm" class="ap-logout-confirm" hidden>
+        <p>Are you sure you want to log out?</p>
+        <div class="ap-confirm-btns">
+          <button id="apLogoutYes" class="btn btn-primary" style="flex:1">Yes, log out</button>
+          <button id="apLogoutNo" class="btn-ghost-sm" style="flex:1">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Auth Modal ===== -->
+  <div class="modal-overlay" id="authModalOverlay">
+    <div class="modal-panel auth-modal" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+      <button class="modal-close" id="authModalClose" aria-label="Close">&times;</button>
+      <h2 id="authModalTitle">Sign in to continue</h2>
+      <p class="auth-subtext">Quick sign-up so we can keep track of your request and follow up with you directly.</p>
+
+      <div class="auth-tabs">
+        <button class="auth-tab is-active" data-auth-tab="login">Log In</button>
+        <button class="auth-tab" data-auth-tab="signup">Sign Up</button>
+      </div>
+
+      <div class="auth-panel is-active" data-auth-panel="login">
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="loginEmail">Email</label>
+            <input type="email" id="loginEmail" name="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="loginPassword" name="password" required autocomplete="current-password" />
+              <button type="button" class="pw-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <p class="auth-forgot"><a href="#" id="forgotPasswordLink">Forgot password?</a></p>
+          <button type="submit" class="btn btn-primary btn-block">Log In</button>
+          <div class="form-status" id="loginStatus" role="status"></div>
+        </form>
+      </div>
+
+      <div class="auth-panel" data-auth-panel="signup">
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="signupName">Name</label>
+            <input type="text" id="signupName" name="name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input type="email" id="signupEmail" name="email" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <div class="pw-wrap">
+              <input type="password" id="signupPassword" name="password" minlength="8" required autocomplete="new-password" />
+              <button type="button" class="pw-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Create Account</button>
+          <div class="form-status" id="signupStatus" role="status"></div>
+        </form>
+      </div>
+
+      <div class="auth-panel" data-auth-panel="forgot">
+        <p class="auth-subtext">Enter your email and we'll send you a reset link.</p>
+        <form id="forgotForm" novalidate>
+          <div class="field">
+            <label for="forgotEmail">Email</label>
+            <input type="email" id="forgotEmail" name="email" required />
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Send Reset Link</button>
+          <div class="form-status" id="forgotStatus" role="status"></div>
+        </form>
+      </div>
+
+      <div class="auth-panel" data-auth-panel="reset">
+        <p class="auth-subtext">Choose a new password for your account.</p>
+        <form id="resetForm" novalidate>
+          <div class="field">
+            <label for="resetPassword">New password</label>
+            <div class="pw-wrap">
+              <input type="password" id="resetPassword" name="password" minlength="8" required />
+              <button type="button" class="pw-toggle" aria-label="Show password"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">Set New Password</button>
+          <div class="form-status" id="resetStatus" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/assets/js/vendor/supabase.min.js"></script>
+  <script src="/assets/js/utils.js" defer></script>
+  <script src="/assets/js/account-panel.js" defer></script>
+  <script src="/assets/js/auth.js" defer></script>
+
+  <script>
+    const PW_ICON_SHOW = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>';
+    const PW_ICON_HIDE = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.94 10.94 0 0 1 12 20c-7 0-11-8-11-8a21.8 21.8 0 0 1 5.06-6.06M9.9 4.24A10.4 10.4 0 0 1 12 4c7 0 11 8 11 8a21.6 21.6 0 0 1-2.27 3.44M14.12 14.12a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+    document.addEventListener('click', function(e){
+      const btn = e.target.closest('.pw-toggle');
+      if(!btn) return;
+      const input = btn.previousElementSibling;
+      if(!input) return;
+      const showing = input.type === 'text';
+      input.type = showing ? 'password' : 'text';
+      btn.innerHTML = showing ? PW_ICON_SHOW : PW_ICON_HIDE;
+      btn.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    });
+
+    const PORTFOLIO_DEMOS = {
+      multi: {
+        title: 'Doctor Practice & Retail Storefront',
+        subtext: 'Two full working examples of a Tier 2 build: pick the one closest to your industry to explore.',
+        demos: [
+          { title: 'BrightSmile Dental', industry: 'Doctor / Dental Practice', description: 'A clean, calming website for a dental practice featuring online appointment booking, service highlights, and patient trust signals.', link: '/portfolio/medical.html' },
+          { title: 'Kick Cartel', industry: 'Sneaker & Streetwear Retail', description: 'A premium sneaker culture storefront with featured drops, a full product gallery, and a working cart and checkout flow.', link: '/portfolio/shipndrip/index.html' }
+        ]
+      },
+      sales: {
+        title: 'Clothing & Fine Jewelry Storefront',
+        subtext: 'Two full working examples of a Tier 3 build: pick the one closest to your industry to explore.',
+        demos: [
+          { title: 'UrbanEdge Clothing', industry: 'Sales-Based Business', description: 'A bold, product-driven website for a clothing brand with featured collections, strong CTAs, and a streamlined purchase flow.', link: '/portfolio/sales.html' },
+          { title: 'Aurélion', industry: 'Fine Jewelry & Watches', description: "A minimalist luxury site for a Swiss watchmaking and jewelry maison, with an interactive collection showcase, a private Ring Atelier, and a 'Book a Viewing' consultation flow.", link: 'https://trellis-jewellery.vercel.app/' }
+        ]
+      }
+    };
+    function openDemoPicker(key){
+      const data = PORTFOLIO_DEMOS[key];
+      if(!data) return;
+      document.getElementById('portfolioDemoTitle').textContent = data.title;
+      document.getElementById('portfolioDemoSubtext').textContent = data.subtext;
+      document.getElementById('portfolioDemoList').innerHTML = data.demos.map(d =>
+        `<a href="${d.link}" class="portfolio-demo-option" target="_blank" rel="noopener">
+          <span class="portfolio-demo-option-tag">${d.industry}</span>
+          <span class="portfolio-demo-option-title">${d.title}</span>
+          <span class="portfolio-demo-option-desc">${d.description}</span>
+          <span class="portfolio-demo-option-cta">View Demo &rarr;</span>
+        </a>`
+      ).join('');
+      document.getElementById('portfolioDemoOverlay').classList.add('is-open');
+      document.body.classList.add('panel-open');
+    }
+    function closeDemoPicker(){
+      document.getElementById('portfolioDemoOverlay').classList.remove('is-open');
+      document.body.classList.remove('panel-open');
+    }
+    document.addEventListener('click', function(e){
+      const openBtn = e.target.closest('[data-demo-picker]');
+      if(openBtn){ openDemoPicker(openBtn.dataset.demoPicker); return; }
+      if(e.target.id === 'portfolioDemoClose' || e.target.id === 'portfolioDemoOverlay'){ closeDemoPicker(); }
+    });
+
+    function setPricingTab(tab){
+      document.querySelectorAll('.pricing-tab').forEach(btn => btn.classList.toggle('is-active', btn.dataset.tab === tab));
+      document.querySelectorAll('.price-group').forEach(group => group.classList.toggle('is-active', group.id === 'pricing-' + tab));
+      const shown = document.getElementById('pricing-' + tab);
+      if (shown) shown.classList.add('is-in');
+    }
+
+    function setContactMode(mode){
+      const isBooking = mode === 'booking';
+      document.getElementById('modeMessage').classList.toggle('is-active', !isBooking);
+      document.getElementById('modeBooking').classList.toggle('is-active', isBooking);
+      document.getElementById('bookingFields').style.display = isBooking ? 'grid' : 'none';
+      document.getElementById('messageLabel').textContent = isBooking ? 'Anything we should know before the call?' : 'Message';
+      document.getElementById('submitBtn').textContent = isBooking ? 'Request Consultation' : 'Send Message';
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('fName').value.trim();
+      document.getElementById('successName').textContent = name || 'there';
+      this.classList.add('is-submitted');
+      document.getElementById('formSuccess').classList.add('is-shown');
+    });
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && window.Lenis) {
+      try {
+        const lenis = new Lenis({ lerp: 0.085, duration: 1.3, smoothWheel: true });
+        function raf(time){ lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      } catch (e) {}
+    }
+
+    const navEl = document.querySelector('header.nav');
+    function updateNav(){ navEl.classList.toggle('is-scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', updateNav, { passive:true });
+    updateNav();
+
+    const navBurger = document.getElementById('navBurger');
+    function setNavOpen(open){
+      navEl.classList.toggle('nav-open', open);
+      navBurger.setAttribute('aria-expanded', open ? 'true' : 'false');
+      navBurger.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      document.body.classList.toggle('panel-open', open);
+    }
+    navBurger.addEventListener('click', () => setNavOpen(!navEl.classList.contains('nav-open')));
+    document.querySelectorAll('.nav-links a, .nav-actions a').forEach(a => a.addEventListener('click', () => setNavOpen(false)));
+    window.addEventListener('resize', () => { if(window.innerWidth > 880) setNavOpen(false); });
+
+    const navSectionLinks = Array.from(document.querySelectorAll('.nav-links > li > a[href^="#"]'));
+    const navSections = navSectionLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+    const sectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if(entry.isIntersecting){
+          const id = '#' + entry.target.id;
+          navSectionLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    navSections.forEach(sec => sectionObserver.observe(sec));
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if(e.isIntersecting){
+          e.target.classList.add('is-in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('[data-reveal]').forEach(el => io.observe(el));
+
+    const progressBar = document.getElementById('scrollProgress');
+    function updateProgress(){
+      const h = document.documentElement;
+      const scrollable = h.scrollHeight - h.clientHeight;
+      progressBar.style.width = (scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive:true });
+    updateProgress();
+  </script>
+</body>
+</html>

@@ -1010,6 +1010,10 @@
   margin-bottom: var(--space-2);
 }
 
+.footer-tagline {
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .footer-nav {
   list-style: none;
 }

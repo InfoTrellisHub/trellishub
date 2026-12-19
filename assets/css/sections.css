@@ -1438,6 +1438,15 @@
   }
 }
 
+@media (max-width: 640px) {
+  .about-photos {
+    grid-template-columns: 1fr;
+    max-width: 320px;
+    margin: 0 auto;
+    gap: 1rem;
+  }
+}
+
 /* Contact - full-bleed dark section (homepage) */
 .contact-dark {
   background: var(--color-green-600);

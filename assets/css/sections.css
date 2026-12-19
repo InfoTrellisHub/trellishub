@@ -66,6 +66,71 @@
   }
 }
 
+/* Hero — flagship (bold, full-bleed, centered) */
+.hero-flagship {
+  background: var(--color-green-600);
+  padding: 6.5rem 0 4rem;
+}
+
+.hero-flagship .container.hero-copy-center {
+  display: block;
+  max-width: 760px;
+  text-align: center;
+}
+
+.hero-flagship h1 {
+  color: #fff;
+}
+
+.hero-flagship p {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: var(--text-lg);
+  max-width: 600px;
+  margin: 0 auto var(--space-3);
+}
+
+.hero-cta-center {
+  justify-content: center;
+}
+
+.btn-outline-onhero {
+  border-color: rgba(255, 255, 255, 0.45);
+  color: #fff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.btn-outline-onhero:hover {
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+}
+
+.trust-band {
+  background: var(--color-bg);
+  padding: 2.4rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.trust-row {
+  display: flex;
+  justify-content: center;
+  gap: var(--space-5);
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-muted);
+}
+
+.trust-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.trust-row svg {
+  color: var(--color-green-600);
+  flex-shrink: 0;
+}
+
 /* Services */
 .service-card {
   text-align: left;

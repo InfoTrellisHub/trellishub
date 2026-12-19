@@ -1,4 +1,4 @@
-/* Account panel — right-side drawer with tabbed sections */
+/* Account panel - right-side drawer with tabbed sections */
 
 /* Nav trigger (avatar + name button in the header) */
 .nav-account-btn {
@@ -54,7 +54,7 @@
 
 body.panel-open { overflow: hidden; }
 
-/* Panel shell — slides in from the right, full height */
+/* Panel shell - slides in from the right, full height */
 .account-panel {
   position: fixed;
   top: 0;
@@ -514,7 +514,7 @@ body.panel-open { overflow: hidden; }
   gap: var(--space-2);
 }
 
-/* Account-panel-local secondary button (scoped name — the site-wide .btn-secondary in
+/* Account-panel-local secondary button (scoped name - the site-wide .btn-secondary in
    components.css is blue and used elsewhere, incl. inside this panel) */
 .ap-btn-secondary {
   background: none;

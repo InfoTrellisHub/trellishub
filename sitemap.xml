@@ -6,9 +6,9 @@
 
   Pages included:
     /                       Homepage (all sections: Hero, Services, Portfolio, About, Pricing, Why Us, Contact)
-    /portfolio/medical      Demo — BrightSmile Dental
-    /portfolio/service      Demo — ProFix Home Services
-    /portfolio/sales        Demo — UrbanEdge Clothing
+    /portfolio/medical      Demo - BrightSmile Dental
+    /portfolio/service      Demo - ProFix Home Services
+    /portfolio/sales        Demo - UrbanEdge Clothing
     /handover/tutorial      Client tutorial guide
     /privacy-policy         Privacy policy
 
@@ -22,7 +22,7 @@
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 
-  <!-- Homepage — covers all anchor sections -->
+  <!-- Homepage - covers all anchor sections -->
   <url>
     <loc>https://www.trellishub.co.za/</loc>
     <lastmod>2026-06-19</lastmod>

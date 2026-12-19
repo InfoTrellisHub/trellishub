@@ -1,5 +1,5 @@
 // Pure data: the chatbot's full menu-tree script. Every options[] array's last entry
-// is always the "None of the above" escalation option — enforced by chatbot-engine.js
+// is always the "None of the above" escalation option, enforced by chatbot-engine.js
 // at render time as a structural assertion, not just by convention here.
 window.TRELLIS_CHATBOT_TREE = {
   root: {
@@ -142,7 +142,7 @@ window.TRELLIS_CHATBOT_TREE = {
 
   closing: {
     id: 'closing',
-    message: 'Perfect — thank you! Anything else I can help with?',
+    message: 'Perfect, thank you! Anything else I can help with?',
     options: [
       { label: 'Ask another question', next: 'root' },
       { label: 'None of the above', action: 'ESCALATE' }
@@ -151,7 +151,7 @@ window.TRELLIS_CHATBOT_TREE = {
 };
 
 window.TRELLIS_CHATBOT_COPY = {
-  escalate: "Thanks for reaching out — one of our team will personally follow up with you ASAP. In the meantime, feel free to keep browsing or reach us directly at info.trellishub@gmail.com.",
-  standby: "Perfect — we've got your details and one of our team will call you ASAP.",
+  escalate: "Thanks for reaching out, one of our team will personally follow up with you ASAP. In the meantime, feel free to keep browsing or reach us directly at info.trellishub@gmail.com.",
+  standby: "Perfect, we've got your details and one of our team will call you ASAP.",
   startOver: 'Start over'
 };

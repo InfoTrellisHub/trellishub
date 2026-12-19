@@ -1,6 +1,6 @@
 // State machine: renders the current node, handles option clicks and capture-step
 // text input, and persists every turn via /api/chat/*. Persistence failures never
-// block the conversation — they're logged and swallowed.
+// block the conversation, they're logged and swallowed.
 window.TrellisChatEngine = (function () {
   const { api, isValidEmail } = window.TrellisUtils;
   const TREE = window.TRELLIS_CHATBOT_TREE;

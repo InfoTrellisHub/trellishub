@@ -1,4 +1,4 @@
-// DOM construction for the chat widget: launcher bubble + panel. Self-contained —
+// DOM construction for the chat widget: launcher bubble + panel. Self-contained,
 // only depends on utils.js + chatbot-data.js + chatbot-engine.js + chatbot.css.
 (function () {
   function el(tag, className, html) {

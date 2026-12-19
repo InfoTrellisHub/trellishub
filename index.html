@@ -35,10 +35,36 @@
   <link rel="stylesheet" href="/assets/css/animations.css" />
 </head>
 <body>
+  <div class="intro" aria-hidden="true">
+    <div class="cube">
+      <div class="cube-face face-front">
+        <svg width="86" height="86" viewBox="0 0 40 40">
+          <rect x="2" y="2" width="36" height="36" rx="10" fill="none" stroke="#1E5BB8" stroke-width="2.5"/>
+          <g stroke="#1B7A4D" stroke-width="2" stroke-linecap="round">
+            <line x1="12" y1="8" x2="12" y2="32"/>
+            <line x1="20" y1="8" x2="20" y2="32"/>
+            <line x1="28" y1="8" x2="28" y2="32"/>
+            <line x1="8" y1="12" x2="32" y2="12"/>
+            <line x1="8" y1="20" x2="32" y2="20"/>
+            <line x1="8" y1="28" x2="32" y2="28"/>
+          </g>
+          <circle cx="20" cy="20" r="2.5" fill="#1B7A4D"/>
+        </svg>
+      </div>
+      <div class="cube-face face-back"></div>
+      <div class="cube-face face-right"></div>
+      <div class="cube-face face-left"></div>
+      <div class="cube-face face-top"></div>
+      <div class="cube-face face-bottom"></div>
+    </div>
+    <span class="intro-word">Trellis</span>
+  </div>
+  <div id="scrollProgress"></div>
+
   <a class="visually-hidden" href="#main">Skip to main content</a>
 
   <!-- ===== Nav ===== -->
-  <header class="site-nav">
+  <header class="site-nav nav-animated">
     <div class="container">
       <a href="/" class="nav-logo" aria-label="Trellis home">
         <svg width="32" height="32" viewBox="0 0 40 40" aria-hidden="true">
@@ -85,8 +111,12 @@
     <!-- ===== Hero ===== -->
     <section class="hero hero-flagship" id="hero">
       <div class="container hero-copy-center" data-reveal>
-        <h1>Helping businesses of every size thrive online.</h1>
-        <p>We partner with businesses at every stage — from first ideas to global expansion — ensuring your online presence grows with your ambitions.</p>
+        <h1>
+          <span class="mask"><span>Helping businesses</span></span>
+          <span class="mask"><span>of every size thrive</span></span>
+          <span class="mask"><span>online.</span></span>
+        </h1>
+        <p>We partner with businesses at every stage, from first ideas to global expansion, ensuring your online presence grows with your ambitions.</p>
         <div class="hero-cta hero-cta-center">
           <a href="#booking" class="btn btn-primary">Book a Consultation</a>
           <a href="#services" class="btn btn-outline-onhero">See Our Services</a>
@@ -149,7 +179,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Industry demo projects</h2>
-          <p>Explore what a Trellis website looks like across different industries — each demo is a full working example of what we'd build for you.</p>
+          <p>Explore what a Trellis website looks like across different industries, each demo is a full working example of what we'd build for you.</p>
         </div>
 
         <div class="grid grid-3" id="portfolioGrid">
@@ -166,7 +196,7 @@
     <section id="why-us">
       <div class="container">
         <div class="section-head" data-reveal>
-          <h2>The online partner your business deserves — at every stage</h2>
+          <h2>The online partner your business deserves, at every stage</h2>
           <p>Whether you're launching your first website, scaling a growing company, or refreshing an established brand, Trellis delivers the quality, speed, and support to help you win online.</p>
         </div>
 
@@ -174,22 +204,22 @@
           <div class="reason-card" data-reveal>
             <div class="reason-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 12 22l-9-9 8.6-8.6a2 2 0 0 1 1.4-.6H20a2 2 0 0 1 2 2v6.6a2 2 0 0 1-.6 1.4Z"/><circle cx="15.5" cy="8.5" r="1.5"/></svg></div>
             <h3>Transparent, fixed pricing</h3>
-            <p>No hidden fees or surprise invoices — you'll know exactly what you're paying before we start, regardless of your business size.</p>
+            <p>No hidden fees or surprise invoices, you'll know exactly what you're paying before we start, regardless of your business size.</p>
           </div>
           <div class="reason-card" data-reveal>
             <div class="reason-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
             <h3>Direct access to your developers</h3>
-            <p>Speak directly with the people building your site — not a sales rep, not a support queue, not an outsourced team.</p>
+            <p>Speak directly with the people building your site, not a sales rep, not a support queue, not an outsourced team.</p>
           </div>
           <div class="reason-card" data-reveal>
             <div class="reason-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
             <h3>Fast turnaround</h3>
-            <p>We move quickly without cutting corners — so your business is up and running online without the long agency wait times.</p>
+            <p>We move quickly without cutting corners, so your business is up and running online without the long agency wait times.</p>
           </div>
           <div class="reason-card" data-reveal>
             <div class="reason-ico"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.4-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.6-9.5 9-9.5 9Z"/></svg></div>
             <h3>Built to grow with you</h3>
-            <p>Our Care Plan keeps your site updated, secure, and performing — so your web presence evolves as your business does.</p>
+            <p>Our Care Plan keeps your site updated, secure, and performing, so your web presence evolves as your business does.</p>
           </div>
         </div>
       </div>
@@ -200,7 +230,7 @@
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Three ways to get started</h2>
-          <p>Every package includes a custom website build and an optional ongoing care plan. Pick the tier that fits your business — your build tier and care plan tier don't have to match, so mix and match as needed.</p>
+          <p>Every package includes a custom website build and an optional ongoing care plan. Pick the tier that fits your business, your build tier and care plan tier don't have to match, so mix and match as needed.</p>
         </div>
 
         <div class="launch-special-banner" data-reveal>
@@ -210,7 +240,7 @@
           </div>
           <div class="launch-special-text">
             <span class="eyebrow">Included With Any Care Plan</span>
-            <p><strong>Your website build is on us</strong> when you take an ongoing Care Plan — you only pay the monthly plan. Want the website only, with no ongoing plan? See once-off pricing below.</p>
+            <p><strong>Your website build is on us</strong> when you take an ongoing Care Plan, you only pay the monthly plan. Want the website only, with no ongoing plan? See once-off pricing below.</p>
           </div>
         </div>
 
@@ -220,218 +250,97 @@
         </div>
 
         <div id="pricingPanelCare" role="tabpanel">
-        <div class="pricing-table-wrap" data-reveal>
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th scope="col" class="pricing-table-feature-col">Feature</th>
-                <th scope="col">Starter</th>
-                <th scope="col" class="is-featured-col">
-                  Growth
-                  <span class="badge pricing-table-popular">Most Popular</span>
-                </th>
-                <th scope="col">Premium</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="pricing-table-price-row">
-                <th scope="row">Care plan</th>
-                <td><span class="price-current" data-price="starter-care">R499</span><span class="price-period">/mo</span></td>
-                <td class="is-featured-col"><span class="price-current" data-price="growth-care">R999</span><span class="price-period">/mo</span></td>
-                <td><span class="price-current" data-price="premium-care">R1,999</span><span class="price-period">/mo</span></td>
-              </tr>
-              <tr class="pricing-table-setup-row">
-                <th scope="row">Website build</th>
-                <td>Included free</td>
-                <td class="is-featured-col">Included free</td>
-                <td>Included free</td>
-              </tr>
-              <tr>
-                <th scope="row">Pages</th>
-                <td>Up to 5</td>
-                <td class="is-featured-col">Up to 10</td>
-                <td>Unlimited</td>
-              </tr>
-              <tr>
-                <th scope="row">External links</th>
-                <td>Existing content only</td>
-                <td class="is-featured-col">Up to 5 self-generated</td>
-                <td>Self-generated included</td>
-              </tr>
-              <tr>
-                <th scope="row">Security</th>
-                <td>SSL certificate</td>
-                <td class="is-featured-col">SSL + advanced security</td>
-                <td>SSL + advanced security</td>
-              </tr>
-              <tr>
-                <th scope="row">Backups</th>
-                <td>1 every 2 weeks</td>
-                <td class="is-featured-col">2 per week</td>
-                <td>2 per week</td>
-              </tr>
-              <tr>
-                <th scope="row">Plugin updates</th>
-                <td><svg class="pricing-table-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
-                <td class="is-featured-col"><svg class="pricing-table-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
-                <td><svg class="pricing-table-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
-              </tr>
-              <tr>
-                <th scope="row">Website updates</th>
-                <td>2/month</td>
-                <td class="is-featured-col">1/week</td>
-                <td>10/month</td>
-              </tr>
-              <tr>
-                <th scope="row">Analytical reports</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col">Monthly</td>
-                <td>Monthly</td>
-              </tr>
-              <tr>
-                <th scope="row">Chatbot assistant</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col">Personalized</td>
-                <td>Personalized</td>
-              </tr>
-              <tr>
-                <th scope="row">AI assistant features</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td><svg class="pricing-table-check" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></td>
-              </tr>
-              <tr>
-                <th scope="row">Developer support</th>
-                <td>Included</td>
-                <td class="is-featured-col">Included</td>
-                <td>Priority</td>
-              </tr>
-              <tr>
-                <th scope="row">App integration</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td>Optional</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td></td>
-                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Starter</button></td>
-                <td class="is-featured-col"><button class="btn btn-primary btn-block" data-booking-cta data-booking-type="quote">Choose Growth</button></td>
-                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Premium</button></td>
-              </tr>
-            </tfoot>
-          </table>
+        <div class="price-row" data-reveal>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Starter</span></div>
+            <p class="amt"><span class="price-current" data-price="starter-care">R499</span><span class="price-period">/mo</span></p>
+            <p class="note">Website build included free</p>
+            <button class="btn btn-secondary" data-booking-cta data-booking-type="quote">Choose Starter</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL certificate</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups every 2 weeks</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Plugin updates included</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>2 website updates a month</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-row"><span class="tier">Growth</span><span class="badge">Most Popular</span></div>
+            <p class="amt"><span class="price-current" data-price="growth-care">R999</span><span class="price-period">/mo</span></p>
+            <p class="note">Website build included free</p>
+            <button class="btn btn-primary" data-booking-cta data-booking-type="quote">Choose Growth</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 10 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL + advanced security</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups twice a week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>1 website update a week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly analytical reports</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Personalized chatbot assistant</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Premium</span></div>
+            <p class="amt"><span class="price-current" data-price="premium-care">R1,999</span><span class="price-period">/mo</span></p>
+            <p class="note">Website build included free</p>
+            <button class="btn btn-secondary" data-booking-cta data-booking-type="quote">Choose Premium</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL + advanced security</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Backups twice a week</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>10 website updates a month</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Monthly reports + AI assistant features</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Priority developer support</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Optional app integration</li>
+            </ul>
+          </div>
         </div>
 
-        <p class="pricing-footnote" data-reveal>Not sure which combination fits? <strong>Any care plan pairs with any build</strong> — a Starter build with a Premium care plan (or vice versa) is completely fine. Tell us your needs and we'll help you pick.</p>
+        <p class="pricing-footnote" data-reveal>Not sure which combination fits? <strong>Any care plan pairs with any build</strong>, so a Starter build with a Premium care plan (or vice versa) is completely fine. Tell us your needs and we'll help you pick.</p>
         </div>
 
         <div id="pricingPanelOnly" role="tabpanel" hidden>
-        <div class="pricing-table-wrap" data-reveal>
-          <table class="pricing-table">
-            <thead>
-              <tr>
-                <th scope="col" class="pricing-table-feature-col">Feature</th>
-                <th scope="col">Starter</th>
-                <th scope="col" class="is-featured-col">
-                  Growth
-                  <span class="badge pricing-table-popular">Most Popular</span>
-                </th>
-                <th scope="col">Premium</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="pricing-table-price-row">
-                <th scope="row">Website (once-off)</th>
-                <td><span class="price-current" data-price="starter-only">R4,000</span></td>
-                <td class="is-featured-col"><span class="price-current" data-price="growth-only">R6,500</span></td>
-                <td><span class="price-current" data-price="premium-only">R12,000</span></td>
-              </tr>
-              <tr>
-                <th scope="row">Pages</th>
-                <td>Up to 5</td>
-                <td class="is-featured-col">Up to 10</td>
-                <td>Unlimited</td>
-              </tr>
-              <tr>
-                <th scope="row">External links</th>
-                <td>Existing content only</td>
-                <td class="is-featured-col">Up to 5 self-generated</td>
-                <td>Self-generated included</td>
-              </tr>
-              <tr>
-                <th scope="row">Security</th>
-                <td>SSL certificate</td>
-                <td class="is-featured-col">SSL certificate</td>
-                <td>SSL certificate</td>
-              </tr>
-              <tr>
-                <th scope="row">Backups</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Plugin updates</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Website updates</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Analytical reports</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Chatbot assistant</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">AI assistant features</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-              <tr>
-                <th scope="row">Developer support</th>
-                <td>Included during build</td>
-                <td class="is-featured-col">Included during build</td>
-                <td>Included during build</td>
-              </tr>
-              <tr>
-                <th scope="row">App integration</th>
-                <td class="pricing-table-dash">—</td>
-                <td class="is-featured-col pricing-table-dash">—</td>
-                <td class="pricing-table-dash">—</td>
-              </tr>
-            </tbody>
-            <tfoot>
-              <tr>
-                <td></td>
-                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Starter</button></td>
-                <td class="is-featured-col"><button class="btn btn-primary btn-block" data-booking-cta data-booking-type="quote">Choose Growth</button></td>
-                <td><button class="btn btn-secondary btn-block" data-booking-cta data-booking-type="quote">Choose Premium</button></td>
-              </tr>
-            </tfoot>
-          </table>
+        <div class="price-row" data-reveal>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Starter</span></div>
+            <p class="amt"><span class="price-current" data-price="starter-only">R4,000</span></p>
+            <p class="note">Once-off website, no ongoing plan</p>
+            <button class="btn btn-secondary" data-booking-cta data-booking-type="quote">Choose Starter</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 5 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL certificate</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Developer support included during build</li>
+            </ul>
+          </div>
+          <div class="price-card featured">
+            <div class="tier-row"><span class="tier">Growth</span><span class="badge">Most Popular</span></div>
+            <p class="amt"><span class="price-current" data-price="growth-only">R6,500</span></p>
+            <p class="note">Once-off website, no ongoing plan</p>
+            <button class="btn btn-primary" data-booking-cta data-booking-type="quote">Choose Growth</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Up to 10 pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL certificate</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Developer support included during build</li>
+            </ul>
+          </div>
+          <div class="price-card">
+            <div class="tier-row"><span class="tier">Premium</span></div>
+            <p class="amt"><span class="price-current" data-price="premium-only">R12,000</span></p>
+            <p class="note">Once-off website, no ongoing plan</p>
+            <button class="btn btn-secondary" data-booking-cta data-booking-type="quote">Choose Premium</button>
+            <ul class="price-feats">
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Unlimited pages</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>SSL certificate</li>
+              <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>Developer support included during build</li>
+            </ul>
+          </div>
         </div>
 
-        <p class="pricing-footnote" data-reveal>No monthly fee — this is a once-off payment for the website only. Want ongoing support, backups, and updates? Switch to <strong>Website + Care Plan</strong> above and the build is free.</p>
+        <p class="pricing-footnote" data-reveal>No monthly fee, this is a once-off payment for the website only. Want ongoing support, backups, and updates? Switch to <strong>Website + Care Plan</strong> above and the build is free.</p>
         </div>
 
         <p class="pricing-locale-note" data-reveal>Prices shown in your local currency.</p>
 
-        <p class="pricing-footnote" data-reveal>We also offer <strong>flexible payment plans</strong> to help businesses get started — ask us about options when you book a consultation.</p>
+        <p class="pricing-footnote" data-reveal>We also offer <strong>flexible payment plans</strong> to help businesses get started, ask us about options when you book a consultation.</p>
 
         <div class="payment-trust" data-reveal>
           <span class="payment-trust-label">Secure payments powered by</span>
@@ -452,11 +361,11 @@
     <span id="booking" style="position:absolute; pointer-events:none;"></span>
 
     <!-- ===== Contact ===== -->
-    <section id="contact">
+    <section id="contact" class="contact-dark">
       <div class="container">
         <div class="section-head" data-reveal>
           <h2>Start the conversation.</h2>
-          <p>Send us a message or book a free consultation — whichever suits you best.</p>
+          <p>Send us a message or book a free consultation, whichever suits you best.</p>
         </div>
 
         <div class="contact-tab-toggle" id="contactTabToggle" role="tablist" aria-label="Contact options">
@@ -577,7 +486,7 @@
               </div>
               <input type="hidden" name="booking_type" id="bookingTypeInput" value="quote" />
               <button type="submit" class="btn btn-primary btn-block">Book My Consultation</button>
-              <p class="privacy-note" style="margin-top: var(--space-2);">We'll ask you to quickly sign up or log in before this is sent — see our <a href="/privacy-policy">Privacy Policy</a>.</p>
+              <p class="privacy-note" style="margin-top: var(--space-2);">We'll ask you to quickly sign up or log in before this is sent, see our <a href="/privacy-policy">Privacy Policy</a>.</p>
               <div class="form-status" id="bookingStatus" role="status"></div>
             </form>
           </div>
@@ -587,29 +496,20 @@
     </section>
 
     <!-- ===== About ===== -->
-    <section id="about" class="section-alt">
-      <div class="container">
-        <div class="section-head" data-reveal>
+    <section id="about">
+      <div class="container about-split">
+        <div class="about-copy" data-reveal>
           <h2>We're the two founders behind every project. No agency, no layers.</h2>
-          <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site — from the first conversation to launch day and beyond.</p>
+          <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site, from the first conversation to launch day and beyond.</p>
         </div>
-
-        <div class="grid grid-2">
-          <div class="card about-card" data-reveal>
-            <div class="about-avatar">
-              <img src="/assets/images/Dev_Josh.jpeg" alt="Joshua Gorrah" />
-            </div>
-            <h3>Joshua Gorrah</h3>
-            <p class="about-role">Co-Founder &amp; Web Developer</p>
-            <p>Passionate about building websites that are fast, reliable, and genuinely help businesses grow — with clear communication every step of the way.</p>
+        <div class="about-photos" data-reveal>
+          <div class="about-photo-card">
+            <img src="/assets/images/Dev_Josh.jpeg" alt="Joshua Gorrah" loading="lazy" decoding="async" />
+            <div class="cap"><span class="role">Co-Founder</span><h3>Joshua Gorrah</h3></div>
           </div>
-          <div class="card about-card" data-reveal>
-            <div class="about-avatar">
-              <img src="/assets/images/Dev_Henco.jpeg" alt="Henco Van Der Merwe" />
-            </div>
-            <h3>Henco Van Der Merwe</h3>
-            <p class="about-role">Co-Founder &amp; Web Developer</p>
-            <p>Focused on solving real problems for real businesses, with a sharp eye for detail and a commitment to getting it right the first time.</p>
+          <div class="about-photo-card">
+            <img src="/assets/images/Dev_Henco.jpeg" alt="Henco Van Der Merwe" loading="lazy" decoding="async" />
+            <div class="cap"><span class="role">Co-Founder</span><h3>Henco Van Der Merwe</h3></div>
           </div>
         </div>
       </div>
@@ -841,6 +741,35 @@
     </div>
   </div>
 
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script>
+  (function () {
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduceMotion && window.Lenis) {
+      try {
+        var lenis = new Lenis({ lerp: 0.085, duration: 1.3, smoothWheel: true });
+        function raf(time) { lenis.raf(time); requestAnimationFrame(raf); }
+        requestAnimationFrame(raf);
+      } catch (e) {}
+    }
+
+    var navEl = document.querySelector('.site-nav');
+    function updateNavScroll() { if (navEl) navEl.classList.toggle('is-scrolled', window.scrollY > 8); }
+    window.addEventListener('scroll', updateNavScroll, { passive: true });
+    updateNavScroll();
+
+    var progressBar = document.getElementById('scrollProgress');
+    function updateProgress() {
+      if (!progressBar) return;
+      var h = document.documentElement;
+      var scrollable = h.scrollHeight - h.clientHeight;
+      progressBar.style.width = (scrollable > 0 ? (h.scrollTop / scrollable) * 100 : 0) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+  })();
+  </script>
+
   <script src="/assets/js/vendor/supabase.min.js"></script>
   <script src="/assets/js/utils.js" defer></script>
   <script src="/assets/js/account-panel.js" defer></script>
@@ -853,7 +782,7 @@
   <script src="/assets/js/chatbot/chatbot-engine.js" defer></script>
   <script src="/assets/js/chatbot/chatbot-widget.js" defer></script>
 
-  <!-- Cookie consent (GDPR / POPIA) — no ToS gate or right-click guard on main site -->
+  <!-- Cookie consent (GDPR / POPIA), no ToS gate or right-click guard on main site -->
   <script>window.TH_PROTECTION={tos:false,cookies:true,rightClick:false,watermark:false,privacyUrl:'privacy-policy.html'};</script>
   <script src="/assets/js/protection.js"></script>
 </body>

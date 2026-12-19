@@ -1,5 +1,5 @@
 /* ============================================================
-   UrbanEdge Clothing — Design System
+   UrbanEdge Clothing - Design System
    ============================================================ */
 
 :root {
@@ -468,13 +468,13 @@ input, textarea, select { font-family: inherit; }
 }
 
 /* ============================================================
-   MOBILE — product card touch accessibility
+   MOBILE - product card touch accessibility
    ============================================================ */
 @media (max-width: 640px) {
   /* Always show wishlist heart on touch screens */
   .ue-wishlist-btn { opacity: 1; }
 
-  /* Always show Add-to-Cart bar — no hover needed */
+  /* Always show Add-to-Cart bar - no hover needed */
   .ue-product-actions { transform: translateY(0); }
 
   /* Hide size picker (too small to tap accurately on mobile) */
@@ -507,7 +507,7 @@ input, textarea, select { font-family: inherit; }
 }
 
 /* ============================================================
-   BUTTON SHIMMER — sweep on hover for primary + gold CTAs
+   BUTTON SHIMMER - sweep on hover for primary + gold CTAs
    ============================================================ */
 .ue-btn-primary { position: relative; overflow: hidden; }
 .ue-btn-gold    { position: relative; overflow: hidden; }
@@ -543,7 +543,7 @@ input, textarea, select { font-family: inherit; }
 }
 
 /* ============================================================
-   CUSTOM CURSOR — desktop (pointer: fine) only
+   CUSTOM CURSOR - desktop (pointer: fine) only
    ============================================================ */
 @media (pointer: fine) {
   html { cursor: none; }
@@ -555,7 +555,7 @@ input, textarea, select { font-family: inherit; }
   input[type="tel"],
   textarea { cursor: text; }
 
-  /* Outer positioner — zero-size, moves with the mouse */
+  /* Outer positioner - zero-size, moves with the mouse */
   #ueCursor {
     position: fixed;
     top: 0; left: 0;
@@ -564,7 +564,7 @@ input, textarea, select { font-family: inherit; }
     pointer-events: none;
     will-change: transform;
   }
-  /* Inner dot — centered via negative margin, transitions size */
+  /* Inner dot - centered via negative margin, transitions size */
   .ue-cursor-dot {
     position: absolute;
     width: 10px; height: 10px;

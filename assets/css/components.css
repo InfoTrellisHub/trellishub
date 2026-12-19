@@ -173,6 +173,11 @@
   border-bottom: 2px solid transparent;
   border-image: linear-gradient(90deg, var(--color-green-600), var(--color-blue-600) 50%, var(--color-green-600) 100%) 1;
   height: var(--nav-height);
+  transition: box-shadow 0.4s ease;
+}
+
+.site-nav.is-scrolled {
+  box-shadow: var(--shadow-md);
 }
 
 .site-nav .container {

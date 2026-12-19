@@ -127,7 +127,7 @@
     overlay.id = 'th-tos-overlay';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
-    overlay.setAttribute('aria-label', 'Terms of Service — Trellishub');
+    overlay.setAttribute('aria-label', 'Terms of Service - Trellishub');
 
     overlay.innerHTML =
       '<div id="th-tos-modal">' +
@@ -139,7 +139,7 @@
           '<h3>1. Demo Disclaimer</h3>' +
           '<p>This is a demonstration website built by Trellishub (Pty) Ltd to showcase web design and development services. All brand names, businesses, products, people, and events depicted are fictional unless explicitly stated otherwise.</p>' +
           '<h3>2. Intellectual Property</h3>' +
-          '<p>All content on this site — including but not limited to design, source code, graphics, layout, copy, and overall structure — is the exclusive intellectual property of Trellishub (Pty) Ltd. © 2025 Trellishub. All rights reserved.</p>' +
+          '<p>All content on this site, including but not limited to design, source code, graphics, layout, copy, and overall structure, is the exclusive intellectual property of Trellishub (Pty) Ltd. © 2025 Trellishub. All rights reserved.</p>' +
           '<h3>3. Prohibited Use</h3>' +
           '<p>You may not copy, reproduce, distribute, publish, modify, adapt, translate, reverse-engineer, decompile, or create derivative works from any part of this website or its content without prior written authorisation from Trellishub.</p>' +
           '<h3>4. Viewing Purposes Only</h3>' +

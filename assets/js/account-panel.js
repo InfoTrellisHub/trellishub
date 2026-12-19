@@ -203,9 +203,9 @@ window.TrellisAccountPanel = (function () {
       ? invoices.map((inv) => `
           <div class="ap-billing-invoice" data-invoice-id="${inv.id}">
             <div class="ap-billing-invoice-meta">
-              <span class="ap-billing-invoice-num">Invoice #${inv.invoice_no || '—'}</span>
-              <span class="ap-billing-invoice-date">${inv.date || '—'}</span>
-              <span class="ap-billing-invoice-amount">${inv.amount || '—'}</span>
+              <span class="ap-billing-invoice-num">Invoice #${inv.invoice_no || '-'}</span>
+              <span class="ap-billing-invoice-date">${inv.date || '-'}</span>
+              <span class="ap-billing-invoice-amount">${inv.amount || '-'}</span>
             </div>
             ${inv.description ? `<p class="ap-billing-invoice-desc">${inv.description}</p>` : ''}
             ${inv.status === 'unpaid' && inv.id ? `<button type="button" class="ap-btn-secondary btn-sm ap-pay-invoice-btn" data-pay-invoice="${inv.id}">Pay Now</button>` : ''}
@@ -216,8 +216,8 @@ window.TrellisAccountPanel = (function () {
     const paymentsHtml = payments.length
       ? payments.map((p) => `
           <div class="panel-info-row">
-            <span>${p.date || '—'}</span>
-            <span>${p.method ? p.method + ' · ' : ''}${p.amount || '—'}</span>
+            <span>${p.date || '-'}</span>
+            <span>${p.method ? p.method + ' · ' : ''}${p.amount || '-'}</span>
           </div>
         `).join('')
       : '<p class="ap-proj-empty">No payments recorded.</p>';
@@ -245,7 +245,7 @@ window.TrellisAccountPanel = (function () {
   }
 
   // Requests a signed PayFast checkout from the server, then builds and submits a
-  // hidden form to PayFast — a real browser POST is required, so a server-side
+  // hidden form to PayFast, a real browser POST is required, so a server-side
   // redirect can't be used to send the customer to PayFast's checkout page.
   async function startPayfastCheckout(payload, btn) {
     const originalText = btn.textContent;
@@ -291,7 +291,7 @@ window.TrellisAccountPanel = (function () {
       const data = await api('/api/account/handover');
       credentialsUrl = data.credentials_url || null;
     } catch {
-      // non-fatal — credentials card will show the placeholder link
+      // non-fatal, credentials card will show the placeholder link
     }
 
     const credentialsLink = credentialsUrl

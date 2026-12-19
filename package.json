@@ -1,7 +1,7 @@
 {
   "name": "trellishub",
   "version": "1.0.0",
-  "description": "Trellishub agency website — static frontend + Vercel serverless API",
+  "description": "Trellishub agency website - static frontend + Vercel serverless API",
   "private": true,
   "engines": {
     "node": ">=18"

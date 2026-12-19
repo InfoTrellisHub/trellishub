@@ -1,12 +1,12 @@
 # ============================================================
-# robots.txt — TrellisHub (https://www.trellishub.co.za)
+# robots.txt - TrellisHub (https://www.trellishub.co.za)
 # ============================================================
 # Controls which pages search engine crawlers may access.
 # Reference: https://developers.google.com/search/docs/crawling-indexing/robots/intro
 
 
 # ------------------------------------------------------------
-# All crawlers — default rules
+# All crawlers - default rules
 # ------------------------------------------------------------
 # Allow full access to the public-facing site.
 

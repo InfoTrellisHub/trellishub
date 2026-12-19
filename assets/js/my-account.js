@@ -21,7 +21,7 @@
       tableBody.innerHTML = bookings
         .map((b) => {
           const typeLabel = b.booking_type === 'care_plan' ? 'Care Plan Inquiry' : 'Website Quote';
-          const when = b.preferred_date ? `${b.preferred_date} ${b.preferred_time || ''}`.trim() : '—';
+          const when = b.preferred_date ? `${b.preferred_date} ${b.preferred_time || ''}`.trim() : '-';
           return `<tr><td>${typeLabel}</td><td>${when}</td><td>${formatStatusLabel(b.status)}</td></tr>`;
         })
         .join('');
@@ -61,7 +61,7 @@
       cancelBtn.disabled = true;
       try {
         await api('/api/account/care-plan-cancel', { method: 'POST' });
-        setStatus(statusEl, "Cancellation requested — we'll confirm shortly.", 'success');
+        setStatus(statusEl, "Cancellation requested, we'll confirm shortly.", 'success');
         await loadCarePlan();
       } catch (err) {
         setStatus(statusEl, err.message, 'error');

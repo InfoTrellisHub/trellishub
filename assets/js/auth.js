@@ -167,13 +167,13 @@ window.TrellisAuth = (function () {
       try {
         const client = await ensureSupabase();
         const { data, error } = await client.auth.signInWithPassword({ email, password });
-        if (error) throw new Error(error.message || error.error_description || JSON.stringify(error) || 'Sign-in failed — please try again.');
+        if (error) throw new Error(error.message || error.error_description || JSON.stringify(error) || 'Sign-in failed, please try again.');
         const result = await exchangeToken(data.session.access_token, data.user);
         setStatus(statusEl, 'Logged in!', 'success');
         handleAuthSuccess(result.customer);
         form.reset();
       } catch (err) {
-        setStatus(statusEl, err.message || 'Sign-in failed — please try again.', 'error');
+        setStatus(statusEl, err.message || 'Sign-in failed, please try again.', 'error');
       }
     });
   }
@@ -199,7 +199,7 @@ window.TrellisAuth = (function () {
           options: { data: { full_name: name }, emailRedirectTo: window.location.origin + '/' },
         });
         if (error) {
-          const msg = error.message || error.error_description || (error.status ? `Server error ${error.status}` : null) || 'Sign-up failed — please check your details and try again.';
+          const msg = error.message || error.error_description || (error.status ? `Server error ${error.status}` : null) || 'Sign-up failed, please check your details and try again.';
           console.error('[TrellisAuth] signUp error object:', error);
           throw new Error(msg);
         }
@@ -213,7 +213,7 @@ window.TrellisAuth = (function () {
           form.reset();
         }
       } catch (err) {
-        setStatus(statusEl, err.message || 'Sign-up failed — please try again.', 'error');
+        setStatus(statusEl, err.message || 'Sign-up failed, please try again.', 'error');
       }
     });
   }
@@ -236,7 +236,7 @@ window.TrellisAuth = (function () {
           redirectTo: window.location.origin + '/'
         });
         if (error) throw new Error(error.message);
-        setStatus(statusEl, 'Reset link sent — check your inbox.', 'success');
+        setStatus(statusEl, 'Reset link sent, check your inbox.', 'success');
       } catch (err) {
         setStatus(statusEl, err.message, 'error');
       }
@@ -260,7 +260,7 @@ window.TrellisAuth = (function () {
         const { data, error } = await client.auth.updateUser({ password });
         if (error) throw new Error(error.message);
         const { data: { session } } = await client.auth.getSession();
-        if (!session) throw new Error('Password updated — please log in with your new password.');
+        if (!session) throw new Error('Password updated, please log in with your new password.');
         const result = await exchangeToken(session.access_token, data.user);
         setStatus(statusEl, 'Password updated! You are now logged in.', 'success');
         handleAuthSuccess(result.customer);
@@ -303,7 +303,7 @@ window.TrellisAuth = (function () {
     const params = new URLSearchParams(window.location.search);
     const type = params.get('type');
 
-    // Don't touch password-recovery redirects — onAuthStateChange handles those
+    // Don't touch password-recovery redirects, onAuthStateChange handles those
     if (type === 'recovery') return false;
 
     // PKCE code flow (?code=...)
@@ -338,7 +338,7 @@ window.TrellisAuth = (function () {
       } catch (e) { /* ignore */ }
     }
 
-    // Implicit hash flow (#access_token=... — auto-processed by Supabase on createClient)
+    // Implicit hash flow (#access_token=..., auto-processed by Supabase on createClient)
     if (window.location.hash.includes('access_token')) {
       const hashType = new URLSearchParams(window.location.hash.slice(1)).get('type');
       if (hashType !== 'recovery') {

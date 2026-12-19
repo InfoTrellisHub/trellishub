@@ -1,5 +1,5 @@
 /* =============================================
-   KICK CARTEL — STYLE.CSS
+   KICK CARTEL - STYLE.CSS
    Urban Dark Theme | Premium Ultra
    ============================================= */
 
@@ -699,7 +699,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   border-bottom: 1px solid var(--dark3);
 }
 
-/* ─── GALLERY HERO — MULTI-LAYER PARALLAX ─── */
+/* ─── GALLERY HERO - MULTI-LAYER PARALLAX ─── */
 .gallery-hero {
   position: relative;
   height: 65vh;
@@ -719,7 +719,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   pointer-events: none;
 }
 
-/* Layer 1 — Deep neon background (slowest) */
+/* Layer 1 - Deep neon background (slowest) */
 .parallax-deep { z-index: 1; }
 .deep-blob {
   position: absolute;
@@ -758,7 +758,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   background-size: 60px 60px;
 }
 
-/* Layer 2 — Mid graffiti (medium) */
+/* Layer 2 - Mid graffiti (medium) */
 .parallax-mid { z-index: 2; }
 .graffiti-word {
   position: absolute;
@@ -789,7 +789,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .ml1 { top: 30%; }
 .ml2 { bottom: 35%; }
 
-/* Layer 3 — Foreground accent shapes (fastest) */
+/* Layer 3 - Foreground accent shapes (fastest) */
 .parallax-fore { z-index: 3; }
 .fore-shape {
   position: absolute;
@@ -1187,7 +1187,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 }
 
 @media (max-width: 768px) {
-  /* — Navbar — */
+  /* - Navbar - */
   .navbar { padding: 14px 20px; }
   .nav-links:not(.mobile-open) { display: none; }
   .hamburger { display: flex; align-items: center; justify-content: center; }
@@ -1195,7 +1195,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   /* iOS: prevent auto-zoom on input focus (needs font-size >= 16px) */
   input, select, textarea { font-size: 16px !important; }
 
-  /* — Homepage Hero — */
+  /* - Homepage Hero - */
   .hero-content { padding: 100px 20px 60px; max-width: 100%; }
   .hero-title { font-size: clamp(1.9rem, 8vw, 2.8rem); }
   .hero-desc { font-size: 1rem; }
@@ -1208,26 +1208,26 @@ h3 { font-size: 1.1rem; font-weight: 700; }
     pointer-events: none;
   }
 
-  /* — Featured — */
+  /* - Featured - */
   .featured { padding: 0 20px 60px; }
   .featured-grid { grid-template-columns: 1fr 1fr; gap: 14px; }
   .card-img-wrap { height: 180px; }
 
-  /* — Section header — */
+  /* - Section header - */
   .section-header { padding: 60px 20px 28px; }
 
-  /* — About — */
+  /* - About - */
   .about { padding: 60px 20px; }
   .about-stats { grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .stat { padding: 12px 8px; }
   .stat-num { font-size: 1.3rem; }
 
-  /* — Contact — */
+  /* - Contact - */
   .contact { padding: 60px 20px; }
   .contact-buttons { width: 100%; }
   .contact-buttons .btn { justify-content: center; width: 100%; }
 
-  /* — Carousel — */
+  /* - Carousel - */
   .carousel-container { padding: 0 52px; }
   .carousel-stage { height: 300px; }
   .carousel-item { width: 240px; height: 240px; }
@@ -1239,7 +1239,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   .arrow-prev { left: 0; }
   .arrow-next { right: 0; }
 
-  /* — Grid — */
+  /* - Grid - */
   .grid-section { padding: 0 16px 60px; }
   .grid-section-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .sneaker-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
@@ -1248,56 +1248,56 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   .grid-info h3 { font-size: 0.85rem; }
   .grid-price { font-size: 0.9rem; }
 
-  /* — Gallery Hero — */
+  /* - Gallery Hero - */
   .gallery-hero { height: 50vh; min-height: 320px; }
   .gallery-hero-content h1 { font-size: clamp(2.2rem, 10vw, 4rem); }
   .gallery-hero-content p { font-size: 0.95rem; }
   /* Reduce graffiti words size on mobile */
   .graffiti-word { font-size: clamp(2.5rem, 8vw, 5rem); }
 
-  /* — Filter bar — */
+  /* - Filter bar - */
   .filter-bar { gap: 8px; justify-content: flex-start; }
   .filter-btn { padding: 9px 16px; font-size: 0.75rem; }
 
-  /* — Gallery CTA — */
+  /* - Gallery CTA - */
   .gallery-cta-inner { padding: 60px 20px; }
 
-  /* — Footer — */
+  /* - Footer - */
   .footer { padding: 40px 20px 0; }
   .footer-container { grid-template-columns: 1fr; gap: 24px; }
   .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
 }
 
 @media (max-width: 480px) {
-  /* — Typography — */
+  /* - Typography - */
   h1 { font-size: 2rem; }
   h2 { font-size: 1.6rem; }
   .hero-title { font-size: 1.85rem; }
 
-  /* — Homepage hero — */
+  /* - Homepage hero - */
   .hero-content { padding: 90px 16px 50px; }
   .teaser-sneaker { opacity: 0.25; right: -12%; }
 
-  /* — Featured — */
+  /* - Featured - */
   .featured-grid { grid-template-columns: 1fr; }
   .card-img-wrap { height: 220px; }
 
-  /* — About stats — */
+  /* - About stats - */
   .about-stats { grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .stat-num { font-size: 1.1rem; }
   .stat-label { font-size: 0.6rem; }
 
-  /* — Carousel — */
+  /* - Carousel - */
   .carousel-container { padding: 0 48px; }
   .carousel-stage { height: 260px; }
   .carousel-item { width: 200px; height: 200px; }
   .carousel-info { min-height: auto; }
 
-  /* — Grid — */
+  /* - Grid - */
   .sneaker-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .grid-img { height: 150px; }
 
-  /* — Spotlight — */
+  /* - Spotlight - */
   .spotlight-img-wrap { flex: 0 0 220px; height: 220px; width: 220px; }
   .spotlight-info h2 { font-size: 1.4rem; }
   .spotlight-price { font-size: 1.5rem; }
@@ -1305,7 +1305,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
   .spotlight-actions .btn { justify-content: center; }
   .spotlight-close { top: 12px; right: 12px; width: 44px; height: 44px; }
 
-  /* — Buttons full-width where needed — */
+  /* - Buttons full-width where needed - */
   .contact-buttons .btn { width: 100%; max-width: 340px; align-self: center; }
   .gallery-cta-inner .btn { width: 100%; max-width: 340px; }
 }
@@ -1653,7 +1653,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 
 /* ─── NO-HOVER DEVICES (touch screens) ─────── */
 @media (hover: none) {
-  /* Disable card hover transforms — JS tilt also skips touch */
+  /* Disable card hover transforms - JS tilt also skips touch */
   .grid-card:hover {
     transform: none;
     border-color: var(--dark3);
@@ -1836,7 +1836,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 }
 
 /* ════════════════════════════════════════════════════
-   ULTRA WOW UPGRADE — Kick Cartel Gallery
+   ULTRA WOW UPGRADE - Kick Cartel Gallery
    ════════════════════════════════════════════════════ */
 
 /* ─── PAGE LOADER ───────────────────────────── */
@@ -1940,7 +1940,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 
 /* ─── DRAG-TO-SPIN CURSOR ───────────────────── */
 .grid-card.hologram { cursor: grab; }
-/* drag-active no longer used — drag-to-spin removed for performance */
+/* drag-active no longer used - drag-to-spin removed for performance */
 
 /* ─── SPOTLIGHT ROTATE HINT ─────────────────── */
 .spotlight-rotate-hint {
@@ -1989,13 +1989,13 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .grid-card.sa-enter.sa-slide-left  { animation-name: saSlideLeft;   }
 .grid-card.sa-enter.sa-slide-right { animation-name: saSlideRight;  }
 
-/* depth zoom removed — perspective on scroll was causing costly layout recalculations */
+/* depth zoom removed - perspective on scroll was causing costly layout recalculations */
 
 /* ─── ENHANCED GRAFFITI GLOW PULSE ─────────── */
 @keyframes graffitiPulse {
   0%,100% { opacity: 0.18; }
   50%     { opacity: 0.38; }
-  /* text-shadow removed — animating text-shadow triggers repaints */
+  /* text-shadow removed - animating text-shadow triggers repaints */
 }
 .graffiti-word {
   animation: graffitiPulse 4s ease-in-out infinite;
@@ -2862,7 +2862,7 @@ h3 { font-size: 1.1rem; font-weight: 700; }
 .order-confirm-card strong { color: var(--accent); }
 
 /* ════════════════════════════════════════════════════
-   PROFILE — ORDERS & UPDATED ELEMENTS
+   PROFILE - ORDERS & UPDATED ELEMENTS
    ════════════════════════════════════════════════════ */
 .profile-member-since {
   font-size: 0.72rem;

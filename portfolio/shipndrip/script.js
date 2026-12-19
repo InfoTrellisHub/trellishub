@@ -101,7 +101,7 @@ const Cart = {
       summaryEl.innerHTML = `
         <div class="cart-summary-rows">
           <div class="cart-sum-row"><span>Subtotal</span><span>${Cart.fmt(Cart.subtotal())}</span></div>
-          <div class="cart-sum-row"><span>Shipping</span><span class="${free ? 'free' : ''}">${free ? (Cart.subtotal() > 0 ? 'Free' : '—') : Cart.fmt(Cart.shipping())}</span></div>
+          <div class="cart-sum-row"><span>Shipping</span><span class="${free ? 'free' : ''}">${free ? (Cart.subtotal() > 0 ? 'Free' : '-') : Cart.fmt(Cart.shipping())}</span></div>
           ${Cart.subtotal() > 0 && free ? '<div class="cart-free-note">Free delivery on orders over R3 000</div>' : ''}
           <div class="cart-sum-row cart-sum-total"><span>Total</span><span>${Cart.fmt(Cart.total())}</span></div>
         </div>
@@ -580,7 +580,7 @@ if (hamburger && navLinks) {
     e.preventDefault();
     const items = Cart.get();
     if (!items.length) {
-      showFormMsg(form, 'Your cart is empty — add items from the gallery first.', 'error');
+      showFormMsg(form, 'Your cart is empty, add items from the gallery first.', 'error');
       return;
     }
 

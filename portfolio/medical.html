@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>BrightSmile Dental | Tier 2 Demo by Trellishub</title>
-  <meta name="description" content="See how Trellishub builds Tier 2 professional websites for dental practices — with booking, blog, FAQ, performance monitoring and more." />
+  <meta name="description" content="See how Trellishub builds Tier 2 professional websites for dental practices, with booking, blog, FAQ, performance monitoring and more." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://www.trellishub.co.za/portfolio/medical" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -168,14 +168,14 @@
     .booking-widget h4 { font-size: 1rem; margin-bottom: 1rem; color: var(--ink); }
     .bw-field { margin-bottom: 0.85rem; }
     .bw-field label { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .bw-field input, .bw-field select {
+    .bw-field input.bw-field select {
       width: 100%; padding: 0.6rem 0.9rem;
       border: 1.5px solid var(--border); border-radius: 8px;
       font-size: 0.88rem; font-family: 'Inter', sans-serif; color: var(--ink);
       background: var(--bg); outline: none;
       transition: border-color 0.2s;
     }
-    .bw-field input:focus, .bw-field select:focus { border-color: var(--blue); }
+    .bw-field input:focus.bw-field select:focus { border-color: var(--blue); }
     .bw-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .bw-submit {
       width: 100%; background: var(--blue); color: white;
@@ -465,14 +465,14 @@
     .booking-form h4 { margin-bottom: 1.2rem; font-size: 1.1rem; }
     .bf-field { margin-bottom: 1rem; }
     .bf-field label { font-size: 0.75rem; font-weight: 600; color: var(--muted); display: block; margin-bottom: 0.3rem; text-transform: uppercase; letter-spacing: 0.05em; }
-    .bf-field input, .bf-field select, .bf-field textarea {
+    .bf-field input.bf-field select.bf-field textarea {
       width: 100%; padding: 0.65rem 0.9rem;
       border: 1.5px solid var(--border); border-radius: 8px;
       font-size: 0.88rem; font-family: 'Inter', sans-serif; color: var(--ink);
       background: var(--bg); outline: none; transition: border-color 0.2s;
     }
     .bf-field textarea { resize: none; height: 80px; }
-    .bf-field input:focus, .bf-field select:focus, .bf-field textarea:focus { border-color: var(--blue); }
+    .bf-field input:focus.bf-field select:focus.bf-field textarea:focus { border-color: var(--blue); }
     .bf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
     .bf-privacy { font-size: 0.72rem; color: var(--muted); margin-top: 0.75rem; line-height: 1.6; }
     .bf-privacy a { color: var(--blue); }
@@ -544,7 +544,7 @@
 
     /* ── Responsive ──────────────────────────────── */
     @media (max-width: 900px) {
-      .about-grid, .booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .about-grid.booking-grid { grid-template-columns: 1fr; gap: 2.5rem; }
       .team-grid { grid-template-columns: 1fr; }
       .services-grid { grid-template-columns: repeat(2, 1fr); }
       .blog-grid { grid-template-columns: repeat(2, 1fr); }
@@ -554,7 +554,7 @@
     @media (max-width: 768px) {
       .hero { grid-template-columns: 1fr; padding: 3rem 1.5rem; }
       .hero h1 { font-size: 2rem; }
-      .services-grid, .blog-grid { grid-template-columns: 1fr; }
+      .services-grid.blog-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
       .nav-cta { display: none; }
       .nav-hamburger { display: flex; }
@@ -582,8 +582,8 @@
       .bf-step-lbl { display: none; }
       .bf-step-line { margin-bottom: 0; }
       .bf-nav-btns { flex-wrap: wrap; }
-      .bf-nav-btns .btn-primary, .bf-nav-btns .btn-outline { flex: 1; text-align: center; }
-      .doc-modal-photo, .doc-modal-initials { width: 120px; height: 120px; }
+      .bf-nav-btns .btn-primary.bf-nav-btns .btn-outline { flex: 1; text-align: center; }
+      .doc-modal-photo.doc-modal-initials { width: 120px; height: 120px; }
       .doc-modal { padding: 1.75rem 1.5rem 1.5rem; }
     }
   </style>
@@ -631,7 +631,7 @@
           Gentle, Trusted Dental Care
         </div>
         <h1>Your <span>healthiest smile</span> starts here.</h1>
-        <p>BrightSmile Dental offers comprehensive dental care in a calm, modern environment. From routine check-ups to cosmetic treatments — we make every visit comfortable.</p>
+        <p>BrightSmile Dental offers comprehensive dental care in a calm, modern environment. From routine check-ups to cosmetic treatments, we make every visit comfortable.</p>
         <div class="hero-btns">
           <a href="#contact" class="btn-primary">Book an Appointment</a>
           <a href="#services" class="btn-outline">Our Services</a>
@@ -761,7 +761,7 @@
     <div class="container">
       <div class="section-head">
         <span class="eyebrow">Included with Tier 2</span>
-        <h2>Security, speed &amp; support — built in</h2>
+        <h2>Security, speed &amp; support, built in</h2>
         <p>Every Tier 2 site includes SSL, daily backups, performance monitoring, and dedicated developer hours each month.</p>
       </div>
       <div class="dashboard-card">
@@ -769,7 +769,7 @@
           <div class="dash-status">
             <div class="dash-dot"></div>
             <span class="dash-status-text">Site is healthy</span>
-            <span class="dash-time">— Last checked: Just now</span>
+            <span class="dash-time">Last checked: Just now</span>
           </div>
           <span class="dash-support">🧑‍💻 2 hrs developer support / month</span>
         </div>
@@ -808,7 +808,7 @@
       <div class="section-head">
         <span class="eyebrow">Patient Reviews</span>
         <h2>What our patients say</h2>
-        <p>Hundreds of happy smiles — and counting.</p>
+        <p>Hundreds of happy smiles, and counting.</p>
       </div>
 
       <div class="testimonial-slider" id="testimonialSlider">
@@ -835,7 +835,7 @@
           <span class="eyebrow">About the Practice</span>
           <h2 style="margin-top:0.5rem;margin-bottom:1rem;">15 years of gentle, expert dental care</h2>
           <p>BrightSmile Dental was founded with one goal: to make quality dental care accessible, comfortable, and stress-free for every patient. Our modern facility and experienced team are committed to your long-term oral health.</p>
-          <p>From your first visit, you'll notice the difference — calming décor, friendly staff, and a no-rush approach that puts your comfort first.</p>
+          <p>From your first visit, you'll notice the difference, calming décor, friendly staff, and a no-rush approach that puts your comfort first.</p>
           <div class="about-stats">
             <div class="about-stat">
               <div class="about-stat-val">15+</div>
@@ -904,7 +904,7 @@
           <div class="blog-body">
             <div class="blog-meta">12 June 2025 · Preventive Care</div>
             <div class="blog-title">5 Signs You Should See a Dentist This Week</div>
-            <p class="blog-excerpt">Most dental problems are painless at first — but catching them early saves time, money, and discomfort. Here's what to watch for.</p>
+            <p class="blog-excerpt">Most dental problems are painless at first, but catching them early saves time, money, and discomfort. Here's what to watch for.</p>
             <a href="/portfolio/medical-blog-1.html" class="blog-link">Read article →</a>
           </div>
         </article>
@@ -961,7 +961,7 @@
             <span class="faq-icon">+</span>
           </button>
           <div class="faq-answer">
-            <p>Yes — we're always welcoming new patients. We accept both private patients and medical aid members. For your first appointment, please bring your ID and any relevant dental records if you have them.</p>
+            <p>Yes, we're always welcoming new patients. We accept both private patients and medical aid members. For your first appointment, please bring your ID and any relevant dental records if you have them.</p>
           </div>
         </div>
         <div class="faq-item">
@@ -1153,7 +1153,7 @@
   <!-- ── CTA BANNER ─────────────────────────────── -->
   <div class="cta-section">
     <h2>Ready for your healthiest smile?</h2>
-    <p>New patients welcome. Book online in under 2 minutes — no phone call needed.</p>
+    <p>New patients welcome. Book online in under 2 minutes, no phone call needed.</p>
     <a href="#contact" class="btn-white">Book Your Appointment →</a>
   </div>
 
@@ -1186,7 +1186,7 @@
       </div>
     </div>
     <div class="footer-bottom">
-      <span class="footer-copy">BrightSmile Dental &copy; 2025 &nbsp;·&nbsp; Demo by <a href="/" style="color:#38bdf8;">Trellishub</a> — <a href="/#contact" style="color:#38bdf8;">Get this for your practice →</a></span>
+      <span class="footer-copy">BrightSmile Dental &copy; 2025 &nbsp;·&nbsp; Demo by <a href="/" style="color:#38bdf8;">Trellishub</a><a href="/#contact" style="color:#38bdf8;">Get this for your practice →</a></span>
       <div class="footer-compliance">
         <span class="compliance-badge">🔒 SSL</span>
         <span class="compliance-badge">HIPAA Compliant</span>
@@ -1271,7 +1271,7 @@
       { stars: 5, text: 'Booked online in under 2 minutes and was seen the very next morning. The facility is spotless and modern.', name: 'Thabo K.', role: 'Patient since 2023', initials: 'TK' },
       { stars: 5, text: 'My kids actually look forward to their dental visits now. The friendly staff and welcoming environment make all the difference.', name: 'Nomsa P.', role: 'Patient since 2021', initials: 'NP' },
       { stars: 5, text: 'Dr. van der Berg is exceptional. She explained every step clearly and the results of my teeth whitening are incredible.', name: 'Liezel H.', role: 'Patient since 2023', initials: 'LH' },
-      { stars: 5, text: 'I moved to a new city and was nervous about finding a new dentist. BrightSmile made it so easy — I was booked, seen, and sorted within a week.', name: 'Marcus D.', role: 'Patient since 2024', initials: 'MD' },
+      { stars: 5, text: 'I moved to a new city and was nervous about finding a new dentist. BrightSmile made it so easy, I was booked, seen, and sorted within a week.', name: 'Marcus D.', role: 'Patient since 2024', initials: 'MD' },
     ];
 
     let tsIndex = 0;

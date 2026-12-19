@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Concept F — Obsidian Lattice | Trellishub</title>
+<title>Concept F, Obsidian Lattice | Trellishub</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
 <style>
   :root{
     --green:#1B7A4D; --blue:#1E5BB8;
-    --obsidian:#090B0F; --surface:#11141B; --rail:rgba(255,255,255,.08);
+    --obsidian:#090B0F; --surface:#11141B; --rail:rgba(255,255,255.08);
     --txt:#F8FAFC; --txt-2:#94A3B8; --txt-3:#475569;
-    --ease:cubic-bezier(.16,1,.3,1);
+    --ease:cubic-bezier(.16,1.3,1);
   }
   *{box-sizing:border-box;}
   body{margin:0; background:var(--obsidian); color:var(--txt); font-family:'Inter',system-ui,sans-serif; line-height:1.6; font-size:17px;}
@@ -33,14 +33,14 @@
   @media (max-width:860px){ .wrap{padding:0 1.3rem;} }
 
   .h-line{position:relative; height:1px; background:var(--rail); width:100%;}
-  .h-line::before,.h-line::after{content:"";position:absolute; top:-3px; width:7px; height:7px;
+  .h-line::before.h-line::after{content:"";position:absolute; top:-3px; width:7px; height:7px;
     background:
-      linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) center/1px 7px no-repeat,
-      linear-gradient(rgba(255,255,255,.4),rgba(255,255,255,.4)) center/7px 1px no-repeat;}
+      linear-gradient(rgba(255,255,255.4),rgba(255,255,255.4)) center/1px 7px no-repeat,
+      linear-gradient(rgba(255,255,255.4),rgba(255,255,255.4)) center/7px 1px no-repeat;}
   .h-line::before{left:-4px;} .h-line::after{right:-4px;}
 
   /* Nav */
-  header.nav{position:sticky; top:0; z-index:40; background:rgba(9,11,15,.72); backdrop-filter:blur(16px); border-bottom:1px solid var(--rail);}
+  header.nav{position:sticky; top:0; z-index:40; background:rgba(9,11,15.72); backdrop-filter:blur(16px); border-bottom:1px solid var(--rail);}
   .nav-row{display:grid; grid-template-columns:1fr auto 1fr; align-items:center; height:4.4rem;}
   .logo{display:flex; align-items:center; gap:.5rem; font-weight:800; font-size:1.1rem; color:#fff;}
   .nav-links{display:flex; gap:2rem; list-style:none; margin:0; padding:0; font-size:.88rem; font-weight:600; color:var(--txt-2); justify-self:center;}
@@ -49,7 +49,7 @@
   .nav-dropdown{position:absolute; top:150%; left:50%; transform:translateX(-50%) translateY(4px); margin-top:0; background:var(--surface); border:1px solid var(--rail); border-radius:10px; padding:.4rem; min-width:180px; opacity:0; visibility:hidden; transition:all .2s ease;}
   .nav-item-drop:hover .nav-dropdown{opacity:1; visibility:visible; transform:translateX(-50%) translateY(0);}
   .nav-dropdown a{display:block; padding:.55rem .7rem; border-radius:6px; font-size:.85rem; color:var(--txt-2);}
-  .nav-dropdown a:hover{background:rgba(255,255,255,.05); color:#fff;}
+  .nav-dropdown a:hover{background:rgba(255,255,255.05); color:#fff;}
   .nav-actions{display:flex; align-items:center; gap:1.3rem; justify-self:end;}
   .nav-ghost{font-size:.88rem; font-weight:600; color:var(--txt-2);}
   .nav-ghost:hover{color:#fff;}
@@ -57,7 +57,7 @@
   .btn-primary{background:var(--green); color:#fff;}
   .btn-primary:hover{background:#1f8d59; transform:translateY(-1px);}
   .btn-secondary{border-color:var(--rail); color:var(--txt);}
-  .btn-secondary:hover{border-color:rgba(255,255,255,.3);}
+  .btn-secondary:hover{border-color:rgba(255,255,255.3);}
 
   /* Hero */
   .hero{padding:5rem 0 0;}
@@ -72,19 +72,19 @@
 
   /* Cinema stage */
   .stage-wrap{padding:3.4rem 0; position:relative;}
-  .stage-glow{position:absolute; top:0; left:10%; right:10%; height:260px; background:radial-gradient(ellipse at 50% 0%, rgba(27,122,77,.22), transparent 70%); pointer-events:none; filter:blur(10px);}
+  .stage-glow{position:absolute; top:0; left:10%; right:10%; height:260px; background:radial-gradient(ellipse at 50% 0%, rgba(27,122,77.22), transparent 70%); pointer-events:none; filter:blur(10px);}
   .stage{position:relative; perspective:1400px;}
   .stage-frame{background:var(--surface); border:1px solid var(--rail); border-radius:12px; overflow:hidden; margin:0 auto; max-width:100%; transition:max-width .45s var(--ease), transform .8s var(--ease);}
   .stage-frame.is-mobile{max-width:340px;}
   .stage-chrome{display:flex; align-items:center; gap:.6rem; padding:.7rem 1rem; border-bottom:1px solid var(--rail);}
-  .stage-dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255,.18);}
+  .stage-dot{width:8px; height:8px; border-radius:50%; background:rgba(255,255,255.18);}
   .stage-url{flex:1; text-align:center; font-family:'JetBrains Mono',monospace; font-size:.7rem; color:var(--txt-2);}
   .stage-open{font-size:.68rem; font-weight:700; color:#7FD9A8; white-space:nowrap;}
   .stage-body{aspect-ratio:16/9.2; overflow:hidden; background:#000; transition:aspect-ratio .4s ease;}
   .stage-frame.is-mobile .stage-body{aspect-ratio:9/16;}
   .stage-body img{width:100%; height:100%; object-fit:cover; object-position:top center;}
   .stage-dock{display:flex; align-items:center; gap:.3rem; justify-content:center; margin-top:1.4rem; flex-wrap:wrap;}
-  .dock-group{display:flex; gap:.2rem; background:rgba(255,255,255,.04); border:1px solid var(--rail); border-radius:999px; padding:.3rem;}
+  .dock-group{display:flex; gap:.2rem; background:rgba(255,255,255.04); border:1px solid var(--rail); border-radius:999px; padding:.3rem;}
   .dock-btn{font-size:.76rem; font-weight:600; color:var(--txt-2); padding:.45rem .9rem; border-radius:999px; cursor:pointer; background:none; border:none; font-family:inherit;}
   .dock-btn.is-active{background:#fff; color:#090B0F;}
   .dock-divider{width:1px; align-self:stretch; background:var(--rail); margin:0 .5rem;}
@@ -101,7 +101,7 @@
   .svc-list{display:flex; flex-direction:column;}
   .svc-row{display:grid; grid-template-columns:3rem 1fr; gap:1.4rem; padding:1.7rem 1.4rem; border-bottom:1px solid var(--rail); border-left:1px solid transparent; transition:all .25s ease; margin-left:-1.4rem;}
   .svc-row:first-child{border-top:1px solid var(--rail);}
-  .svc-row:hover{border-left-color:var(--green); background:rgba(255,255,255,.025);}
+  .svc-row:hover{border-left-color:var(--green); background:rgba(255,255,255.025);}
   .svc-num{font-family:'JetBrains Mono',monospace; color:var(--txt-3); font-size:.85rem; padding-top:.15rem;}
   .svc-row h3{font-size:1.3rem; font-weight:600; color:#fff; margin-bottom:.4rem;}
   .svc-row p{margin:0; color:var(--txt-2); font-size:.92rem; max-width:48ch;}
@@ -119,14 +119,14 @@
   /* Portfolio: full-width editorial case rows */
   .case-row{display:grid; grid-template-columns:35% 65%; gap:3rem; padding:3.6rem 0; border-bottom:1px solid var(--rail); align-items:center;}
   .case-row:last-child{border-bottom:none;}
-  .case-left .tier-pill{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.06em; color:#7FD9A8; background:rgba(27,122,77,.14); border:1px solid rgba(27,122,77,.3); padding:.25rem .6rem; border-radius:999px; margin-bottom:1rem;}
+  .case-left .tier-pill{display:inline-block; font-family:'JetBrains Mono',monospace; font-size:.68rem; letter-spacing:.06em; color:#7FD9A8; background:rgba(27,122,77.14); border:1px solid rgba(27,122,77.3); padding:.25rem .6rem; border-radius:999px; margin-bottom:1rem;}
   .case-left h3{font-size:1.9rem; font-weight:700; color:#fff; letter-spacing:-.02em; margin-bottom:.3rem;}
   .case-left .case-sub{color:var(--txt-2); font-size:.88rem; font-weight:600; margin-bottom:1rem;}
   .case-left p.desc{color:var(--txt-2); font-size:.94rem; max-width:40ch; margin:0 0 1.4rem;}
   .case-link{font-size:.88rem; font-weight:700; color:var(--green); border-bottom:1px solid transparent;}
   .case-link:hover{border-bottom-color:var(--green);}
   .case-shot{display:block; aspect-ratio:16/10; border-radius:10px; overflow:hidden; border:1px solid var(--rail); transition:border-color .3s ease;}
-  .case-shot:hover{border-color:rgba(255,255,255,.3);}
+  .case-shot:hover{border-color:rgba(255,255,255.3);}
   .case-shot img{width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .5s var(--ease); display:block;}
   .case-shot:hover img{transform:scale(1.02);}
   @media (max-width:860px){ .case-row{grid-template-columns:1fr; gap:1.3rem;} }
@@ -194,7 +194,7 @@
 </style>
 </head>
 <body>
-  <div class="concept-banner">CONCEPT F — OBSIDIAN LATTICE · preview only, not deployed · <a href="/design-concepts/">back to all concepts</a></div>
+  <div class="concept-banner">CONCEPT F, OBSIDIAN LATTICE · preview only, not deployed · <a href="/design-concepts/">back to all concepts</a></div>
 
   <div class="rail-col">
     <header class="nav" id="siteNav">
@@ -235,7 +235,7 @@
       <div class="hero-eyebrow eyebrow" data-reveal>01 / Web Design &amp; Development Studio</div>
       <h1 class="display" data-reveal>Helping businesses of every size thrive online.</h1>
       <div class="hero-base" data-reveal>
-        <p>We partner with businesses at every stage — from first ideas to global expansion — ensuring your online presence grows with your ambitions.</p>
+        <p>We partner with businesses at every stage, from first ideas to global expansion, ensuring your online presence grows with your ambitions.</p>
         <div class="hero-cta">
           <a href="#" class="btn btn-primary">Book a Consultation</a>
           <a href="#" class="btn btn-secondary">See Our Services</a>
@@ -301,34 +301,34 @@
     <section class="sec wrap" id="why-us">
       <div class="sec-head" data-reveal><span class="eyebrow">03 / Why Trellis</span><h2>The online partner your business deserves</h2><p>Whether you're launching your first website, scaling a growing company, or refreshing an established brand, Trellis delivers the quality, speed, and support to help you win online.</p></div>
       <div class="wu-grid" data-reveal>
-        <div class="wu-cell"><span class="mono">01</span><h3>Transparent, fixed pricing</h3><p>No hidden fees or surprise invoices — you'll know exactly what you're paying before we start.</p></div>
-        <div class="wu-cell"><span class="mono">02</span><h3>Direct access to your developers</h3><p>Speak directly with the people building your site — not a sales rep, not a support queue.</p></div>
-        <div class="wu-cell"><span class="mono">03</span><h3>Fast turnaround</h3><p>We move quickly without cutting corners — up and running without long agency wait times.</p></div>
+        <div class="wu-cell"><span class="mono">01</span><h3>Transparent, fixed pricing</h3><p>No hidden fees or surprise invoices, you'll know exactly what you're paying before we start.</p></div>
+        <div class="wu-cell"><span class="mono">02</span><h3>Direct access to your developers</h3><p>Speak directly with the people building your site, not a sales rep, not a support queue.</p></div>
+        <div class="wu-cell"><span class="mono">03</span><h3>Fast turnaround</h3><p>We move quickly without cutting corners, up and running without long agency wait times.</p></div>
       </div>
     </section>
 
     <div class="h-line"></div>
     <section class="sec wrap" id="portfolio">
-      <div class="sec-head" data-reveal><span class="eyebrow">04 / Our Work</span><h2>Industry demo projects</h2><p>Explore what a Trellis website looks like across different industries — each demo is a full working example of what we'd build for you.</p></div>
+      <div class="sec-head" data-reveal><span class="eyebrow">04 / Our Work</span><h2>Industry demo projects</h2><p>Explore what a Trellis website looks like across different industries, each demo is a full working example of what we'd build for you.</p></div>
 
       <div class="case-row" data-reveal>
         <div class="case-left"><span class="tier-pill">Tier 1</span><h3>ProFix Home Services</h3><p class="case-sub">Service-Based Business</p><p class="desc">A trust-focused website for a home services company with conversion-optimised layout, service areas, and instant quote requests.</p><a class="case-link" href="/portfolio/service.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
         <a class="case-shot" href="/portfolio/service.html" target="_blank" rel="noopener"><img src="shots/service.jpg" alt="ProFix Home Services demo" /></a>
       </div>
       <div class="case-row" data-reveal>
-        <div class="case-left"><span class="tier-pill">Tier 2</span><h3>BrightSmile Dental</h3><p class="case-sub">Doctor / Dental Practice</p><p class="desc">One of two full working Tier 2 examples — built for online booking and a calm, trust-first patient experience.</p><a class="case-link" href="/portfolio/medical.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
+        <div class="case-left"><span class="tier-pill">Tier 2</span><h3>BrightSmile Dental</h3><p class="case-sub">Doctor / Dental Practice</p><p class="desc">One of two full working Tier 2 examples, built for online booking and a calm, trust-first patient experience.</p><a class="case-link" href="/portfolio/medical.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
         <a class="case-shot" href="/portfolio/medical.html" target="_blank" rel="noopener"><img src="shots/medical.jpg" alt="BrightSmile Dental demo" /></a>
       </div>
       <div class="case-row" data-reveal>
-        <div class="case-left"><span class="tier-pill">Tier 2</span><h3>Kick Cartel</h3><p class="case-sub">Sneaker &amp; Streetwear Retail</p><p class="desc">The second Tier 2 example — a cart-and-checkout retail build for a sneaker and streetwear brand.</p><a class="case-link" href="/portfolio/shipndrip/index.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
+        <div class="case-left"><span class="tier-pill">Tier 2</span><h3>Kick Cartel</h3><p class="case-sub">Sneaker &amp; Streetwear Retail</p><p class="desc">The second Tier 2 example, a cart-and-checkout retail build for a sneaker and streetwear brand.</p><a class="case-link" href="/portfolio/shipndrip/index.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
         <a class="case-shot" href="/portfolio/shipndrip/index.html" target="_blank" rel="noopener"><img src="shots/shipndrip.jpg" alt="Kick Cartel demo" /></a>
       </div>
       <div class="case-row" data-reveal>
-        <div class="case-left"><span class="tier-pill">Tier 3</span><h3>UrbanEdge Clothing</h3><p class="case-sub">Sales-Based Business</p><p class="desc">One of two full working Tier 3 examples — a product-showcase storefront built around strong calls to action.</p><a class="case-link" href="/portfolio/sales.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
+        <div class="case-left"><span class="tier-pill">Tier 3</span><h3>UrbanEdge Clothing</h3><p class="case-sub">Sales-Based Business</p><p class="desc">One of two full working Tier 3 examples, a product-showcase storefront built around strong calls to action.</p><a class="case-link" href="/portfolio/sales.html" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
         <a class="case-shot" href="/portfolio/sales.html" target="_blank" rel="noopener"><img src="shots/sales.jpg" alt="UrbanEdge Clothing demo" /></a>
       </div>
       <div class="case-row" data-reveal>
-        <div class="case-left"><span class="tier-pill">Tier 3</span><h3>Aurélion</h3><p class="case-sub">Fine Jewelry &amp; Watches</p><p class="desc">The second Tier 3 example — a luxury product showcase built for a fine jewelry and watch brand.</p><a class="case-link" href="https://trellis-jewellery.vercel.app/" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
+        <div class="case-left"><span class="tier-pill">Tier 3</span><h3>Aurélion</h3><p class="case-sub">Fine Jewelry &amp; Watches</p><p class="desc">The second Tier 3 example, a luxury product showcase built for a fine jewelry and watch brand.</p><a class="case-link" href="https://trellis-jewellery.vercel.app/" target="_blank" rel="noopener">Explore Live Demo ↗</a></div>
         <a class="case-shot" href="https://trellis-jewellery.vercel.app/" target="_blank" rel="noopener"><img src="shots/jewellery.jpg" alt="Aurélion demo" /></a>
       </div>
     </section>
@@ -352,8 +352,8 @@
               <tr><td>Backups</td><td>1 every 2 weeks</td><td>2 per week</td><td>2 per week</td></tr>
               <tr><td>Plugin updates</td><td>✓</td><td>✓</td><td>✓</td></tr>
               <tr><td>Website updates</td><td>2/month</td><td>1/week</td><td>10/month</td></tr>
-              <tr><td>Analytical reports</td><td>—</td><td>Monthly</td><td>Monthly</td></tr>
-              <tr><td>Chatbot assistant</td><td>—</td><td>Personalized</td><td>Personalized</td></tr>
+              <tr><td>Analytical reports</td><td></td><td>Monthly</td><td>Monthly</td></tr>
+              <tr><td>Chatbot assistant</td><td></td><td>Personalized</td><td>Personalized</td></tr>
             </tbody>
           </table>
         </details>
@@ -374,7 +374,7 @@
         <div class="about-copy" data-reveal>
           <span class="eyebrow">06 / Who You'll Work With</span>
           <h2>Meet the two people behind every Trellis website</h2>
-          <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site — from the first conversation to launch day and beyond.</p>
+          <p>No account managers, no outsourcing, no call center. You work directly with the developers building your site, from the first conversation to launch day and beyond.</p>
         </div>
         <div class="about-photos" data-reveal>
           <div class="about-photo-card"><img src="/assets/images/Dev_Josh.jpeg" alt="Joshua Gorrah" /><div class="cap"><span class="role mono">Co-Founder</span><h3>Joshua Gorrah</h3></div></div>
@@ -387,7 +387,7 @@
     <section class="contact-block wrap" data-reveal>
       <span class="eyebrow">07 / Get In Touch</span>
       <h2>Start the conversation.</h2>
-      <p>Send us a message or book a free consultation — whichever suits you best.</p>
+      <p>Send us a message or book a free consultation, whichever suits you best.</p>
       <div class="contact-cta">
         <a href="#" class="btn btn-primary">Send a Message</a>
         <a href="#" class="btn btn-secondary">Book a Consultation</a>
@@ -470,7 +470,7 @@
       if(btn.dataset.href.startsWith('http')) open.setAttribute('target','_blank'); else open.removeAttribute('target');
     });
     window.addEventListener('scroll', () => {
-      document.getElementById('siteNav').style.boxShadow = window.scrollY > 8 ? '0 8px 24px rgba(0,0,0,.3)' : 'none';
+      document.getElementById('siteNav').style.boxShadow = window.scrollY > 8 ? '0 8px 24px rgba(0,0,0.3)' : 'none';
     });
     const io = new IntersectionObserver((entries) => {
       entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('is-in'); });

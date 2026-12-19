@@ -257,6 +257,10 @@
   height: 26px;
 }
 
+.nav-cta-mobile {
+  display: none;
+}
+
 @media (max-width: 860px) {
   .nav-links {
     position: fixed;
@@ -279,6 +283,22 @@
     transform: translateY(0);
     opacity: 1;
     pointer-events: auto;
+  }
+
+  .nav-cta-mobile {
+    display: block;
+    width: 100%;
+    margin-bottom: var(--space-3);
+  }
+
+  .nav-cta-mobile .btn {
+    display: block;
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-actions > a.btn-primary {
+    display: none;
   }
 
   .nav-toggle {
